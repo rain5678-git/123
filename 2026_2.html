@@ -1,0 +1,2043 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 台灣輕備貨電商・硬核選品與全通路實戰手冊</title>
+
+  <!-- Google Fonts: Noto Serif TC / Noto Sans TC / Instrument Serif / JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       01. DESIGN TOKENS — Dark Luxury Editorial
+       ========================================================================== */
+    :root {
+      --outer-bg: #060605;
+      --bg: #0C0B0A;
+      --surface: #151412;
+      --surface-2: #1E1C19;
+      --rule: rgba(242, 236, 226, 0.14);
+      --rule-strong: rgba(242, 236, 226, 0.34);
+      --ink: #F2ECE2;
+      --muted: #9E9689;
+      --dim: #6E675C;
+      --vermilion: #FF4D28;
+      --vermilion-soft: rgba(255, 77, 40, 0.12);
+      --brass: #D9B372;
+      --brass-soft: rgba(217, 179, 114, 0.13);
+      --sage: #7BC47F;
+      --sage-soft: rgba(123, 196, 127, 0.13);
+      --font-serif: 'Noto Serif TC', 'Songti TC', serif;
+      --font-sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      --font-editorial: 'Instrument Serif', Georgia, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background-color: var(--outer-bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      letter-spacing: 0.02em;
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+    body.edit-mode { user-select: text; }
+
+    /* ==========================================================================
+       02. 1920x1080 FIXED STAGE SCALING (GUARANTEED NON-ZERO)
+       ========================================================================== */
+    .viewport {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--outer-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      transform-origin: center center;
+      background: var(--bg);
+      box-shadow: 0 36px 120px rgba(0, 0, 0, 0.85);
+      border: 1px solid rgba(242, 236, 226, 0.08);
+    }
+
+    .grain-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.032;
+      z-index: 40;
+      mix-blend-mode: overlay;
+    }
+
+    .editorial-guides {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .editorial-guides::before {
+      content: "";
+      position: absolute;
+      inset: 22px 30px;
+      border: 1px solid rgba(242, 236, 226, 0.045);
+    }
+
+    /* ==========================================================================
+       03. SLIDE TRANSITIONS & REVEAL
+       ========================================================================== */
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 1920px;
+      height: 1080px;
+      padding: 44px 60px 80px 60px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.34s ease, transform 0.34s ease, visibility 0s linear 0.34s;
+      z-index: 1;
+    }
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+      transition: opacity 0.34s ease, transform 0.34s ease, visibility 0s linear 0s;
+      z-index: 10;
+    }
+
+    /* ==========================================================================
+       04. TYPOGRAPHY & PRIMITIVES
+       ========================================================================== */
+    .serif { font-family: var(--font-serif); }
+    .editorial { font-family: var(--font-editorial); }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .c-vermilion { color: var(--vermilion); }
+    .c-brass { color: var(--brass); }
+    .c-sage { color: var(--sage); }
+    .c-muted { color: var(--muted); }
+    .c-ink { color: var(--ink); }
+    .c-dim { color: var(--dim); }
+
+    .folio-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--rule-strong);
+      flex-shrink: 0;
+    }
+    .folio-kicker {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--brass);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .folio-kicker::before { content: ""; width: 22px; height: 2px; background: var(--vermilion); display: inline-block; }
+    .folio-title { font-family: var(--font-serif); font-size: 40px; font-weight: 900; line-height: 1.15; color: var(--ink); }
+    .folio-meta { font-family: var(--font-mono); font-size: 13.5px; color: var(--muted); letter-spacing: 0.08em; text-align: right; line-height: 1.5; }
+
+    .scroll-pane { overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgba(217, 179, 114, 0.42) transparent; }
+    .scroll-pane::-webkit-scrollbar { width: 6px; }
+    .scroll-pane::-webkit-scrollbar-track { background: transparent; }
+    .scroll-pane::-webkit-scrollbar-thumb { background: rgba(217, 179, 114, 0.36); border-radius: 2px; }
+    .scroll-pane::-webkit-scrollbar-thumb:hover { background: rgba(217, 179, 114, 0.62); }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      border: 1px solid var(--rule-strong);
+      color: var(--muted);
+      background: transparent;
+      white-space: nowrap;
+    }
+    .tag-vermilion { border-color: rgba(255, 77, 40, 0.55); color: var(--vermilion); background: var(--vermilion-soft); }
+    .tag-brass { border-color: rgba(217, 179, 114, 0.55); color: var(--brass); background: var(--brass-soft); }
+    .tag-sage { border-color: rgba(123, 196, 127, 0.5); color: var(--sage); background: var(--sage-soft); }
+
+    body.edit-mode [data-editable] { outline: 1px dashed rgba(217, 179, 114, 0.7); outline-offset: 3px; cursor: text; }
+    body.edit-mode [data-editable]:focus { outline: 1px solid var(--vermilion); background: rgba(255, 77, 40, 0.08); }
+
+    .btn-editorial-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 26px;
+      background: var(--vermilion);
+      color: #0C0B0A;
+      border: 1px solid var(--vermilion);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: background 0.18s ease, transform 0.18s ease;
+    }
+    .btn-editorial-primary:hover { background: #ff6241; transform: translateY(-1px); }
+
+    .btn-editorial-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+    .btn-editorial-ghost:hover { border-color: var(--brass); color: var(--brass); }
+
+    /* ==========================================================================
+       05. SLIDE 01 — COVER
+       ========================================================================== */
+    .s1-grid { flex: 1; display: grid; grid-template-columns: 1.28fr 0.72fr; grid-template-rows: auto 1fr auto; gap: 0 44px; }
+    .s1-top-bar { grid-column: 1 / -1; display: flex; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--rule); font-family: var(--font-mono); font-size: 13.5px; letter-spacing: 0.15em; color: var(--muted); }
+    .s1-left { display: flex; flex-direction: column; justify-content: flex-end; padding: 36px 0 42px 0; }
+    .s1-display-title { font-family: var(--font-serif); font-size: 76px; font-weight: 900; line-height: 1.14; margin-bottom: 24px; }
+    .s1-sub { font-size: 22px; line-height: 1.65; color: var(--muted); max-width: 920px; border-left: 3px solid var(--vermilion); padding-left: 22px; margin-bottom: 36px; }
+    .s1-actions { display: flex; gap: 16px; }
+    .s1-right { position: relative; display: flex; align-items: center; justify-content: center; border-left: 1px solid var(--rule); overflow: hidden; }
+    .s1-giant-year { font-family: var(--font-editorial); font-style: italic; font-size: 520px; line-height: 0.8; color: rgba(242, 236, 226, 0.07); }
+    .s1-stamp { position: absolute; padding: 22px 30px; border: 2px solid var(--vermilion); background: rgba(12, 11, 10, 0.9); transform: rotate(-5deg); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.65); }
+    .s1-bottom-strip { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule-strong); padding-top: 22px; gap: 26px; }
+    .s1-metric { border-right: 1px solid var(--rule); padding-right: 22px; }
+    .s1-metric:last-child { border-right: none; }
+
+    /* ==========================================================================
+       06. SLIDE 02 — BRUTAL MATH
+       ========================================================================== */
+    .s2-layout { flex: 1; display: grid; grid-template-columns: 42% 58%; gap: 40px; min-height: 0; }
+    .s2-poster-box { border: 1px solid var(--vermilion); background: linear-gradient(180deg, rgba(255, 77, 40, 0.09) 0%, var(--surface) 45%); padding: 34px 36px; display: flex; flex-direction: column; justify-content: space-between; }
+    .s2-giant-stat { font-family: var(--font-mono); font-size: 82px; font-weight: 700; line-height: 1; color: var(--vermilion); letter-spacing: -0.04em; }
+    .s2-columns { display: flex; flex-direction: column; justify-content: space-between; gap: 20px; }
+    .s2-rule-item { border-top: 1px solid var(--rule-strong); padding-top: 18px; display: grid; grid-template-columns: 76px 1fr; gap: 18px; }
+    .s2-rule-item:first-child { border-top: none; padding-top: 0; }
+    .fee-stack-bar { display: flex; width: 100%; height: 32px; border: 1px solid var(--rule-strong); overflow: hidden; margin-top: 14px; }
+    .fee-seg { display: flex; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: #0C0B0A; }
+
+    /* ==========================================================================
+       07. SLIDE 03 — 6 PLATFORMS
+       ========================================================================== */
+    .s3-layout { flex: 1; display: grid; grid-template-columns: 440px 1fr; gap: 36px; min-height: 0; }
+    .platform-rail { display: flex; flex-direction: column; border-top: 1px solid var(--rule-strong); }
+    .rail-btn { width: 100%; text-align: left; background: transparent; border: none; border-bottom: 1px solid var(--rule); padding: 20px 18px; cursor: pointer; display: grid; grid-template-columns: 42px 1fr auto; align-items: center; gap: 14px; color: var(--muted); transition: all 0.18s ease; }
+    .rail-btn:hover { background: var(--surface); color: var(--ink); }
+    .rail-btn.active { background: var(--surface-2); color: var(--ink); border-left: 4px solid var(--vermilion); padding-left: 24px; }
+    .platform-stage { background: var(--surface); border: 1px solid var(--rule-strong); padding: 34px 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+    .p-stat-strip { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 18px 0; gap: 22px; }
+
+    /* ==========================================================================
+       08. SLIDE 04 — 30-SKU TERMINAL (MAX SPACE, LARGE TYPE, PHOTO + 1688 URL)
+       ========================================================================== */
+    .slide[data-slide="4"] {
+      padding: 24px 34px 66px 34px;
+    }
+    .slide[data-slide="4"] .folio-header {
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+    }
+    .slide[data-slide="4"] .folio-title { font-size: 36px; }
+
+    .s4-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+    .s4-filter-bar {
+      display: flex;
+      gap: 7px;
+      flex-wrap: nowrap;
+      align-items: center;
+    }
+    .cat-pill {
+      padding: 8px 13px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      color: var(--muted);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+    .cat-pill:hover { border-color: var(--brass); color: var(--ink); }
+    .cat-pill.active { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+    .s4-search-wrap { position: relative; width: 280px; flex-shrink: 0; }
+    .s4-search-input {
+      width: 100%;
+      padding: 8px 32px 8px 36px;
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      outline: none;
+    }
+    .s4-search-input::placeholder { color: var(--dim); }
+    .s4-search-input:focus { border-color: var(--brass); }
+    .s4-search-icon { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--brass); pointer-events: none; }
+    .s4-search-clear { position: absolute; right: 7px; top: 50%; transform: translateY(-50%); background: transparent; border: none; color: var(--muted); font-size: 14px; cursor: pointer; display: none; padding: 2px 6px; }
+    .s4-search-clear:hover { color: var(--vermilion); }
+
+    .s4-split {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 45% 55%;
+      gap: 18px;
+      min-height: 0;
+    }
+
+    .sku-ledger-wrap {
+      border: 1px solid var(--rule-strong);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .sku-ledger-head {
+      display: grid;
+      grid-template-columns: 56px 76px 1fr 74px 92px 74px;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--rule-strong);
+      background: var(--surface-2);
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--brass);
+      flex-shrink: 0;
+    }
+    .sku-ledger-body { flex: 1; min-height: 0; }
+
+    .sku-row {
+      width: 100%;
+      text-align: left;
+      display: grid;
+      grid-template-columns: 56px 76px 1fr 74px 92px 74px;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: background 0.14s ease;
+    }
+    .sku-row:hover { background: rgba(242, 236, 226, 0.05); }
+    .sku-row.active { background: var(--surface-2); box-shadow: inset 4px 0 0 var(--vermilion); }
+
+    .sku-thumb {
+      width: 52px;
+      height: 52px;
+      object-fit: cover;
+      border: 1px solid var(--rule-strong);
+      background: #1E1C19;
+      display: block;
+    }
+    .sku-row-name {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* 右側 55% 單品深度檔案夾 */
+    .sku-dossier {
+      border: 1px solid var(--rule-strong);
+      background: var(--surface);
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 0;
+    }
+    .dossier-hero {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .dossier-img-frame {
+      position: relative;
+      width: 230px;
+      height: 230px;
+      background: #1A1815;
+      border: 1px solid var(--rule-strong);
+      overflow: hidden;
+      cursor: zoom-in;
+      flex-shrink: 0;
+    }
+    .dossier-img-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .dossier-img-frame:hover img { transform: scale(1.05); }
+    .dossier-zoom-badge {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      padding: 4px 10px;
+      background: rgba(12, 11, 10, 0.88);
+      border: 1px solid rgba(217, 179, 114, 0.6);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .dossier-hero-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .sourcing-box {
+      background: var(--bg);
+      border: 1px solid rgba(217, 179, 114, 0.45);
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sourcing-btn-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn-brass-1688 {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 16px;
+      background: var(--brass);
+      color: #0C0B0A;
+      border: 1px solid var(--brass);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+    .btn-brass-1688:hover { background: #e8c687; }
+    .btn-copy-kw {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: var(--surface-2);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-copy-kw:hover { border-color: var(--brass); color: var(--brass); }
+
+    .url-preview-link {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--brass);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: block;
+    }
+    .url-preview-link:hover { color: var(--ink); }
+
+    .dossier-waterfall {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--rule);
+      background: var(--bg);
+    }
+    .wf-cell { padding: 11px 14px; border-right: 1px solid var(--rule); }
+    .wf-cell:last-child { border-right: none; }
+
+    /* 全螢幕參考大圖燈箱 */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(6, 6, 5, 0.9);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0s linear 0.22s;
+    }
+    .lightbox-modal.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 0.22s ease, visibility 0s linear 0s;
+    }
+    .lightbox-card {
+      width: min(960px, 92vw);
+      max-height: 92vh;
+      background: var(--surface);
+      border: 1px solid var(--brass);
+      box-shadow: 0 32px 100px rgba(0, 0, 0, 0.88);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .lightbox-head {
+      padding: 15px 22px;
+      border-bottom: 1px solid var(--rule-strong);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .lightbox-body {
+      background: #141311;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      height: min(650px, 68vh);
+    }
+    .lightbox-body img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+    .lightbox-foot {
+      padding: 14px 22px;
+      border-top: 1px solid var(--rule);
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    /* ==========================================================================
+       09. SLIDES 05 - 11 LAYOUTS
+       ========================================================================== */
+    .autopsy-stack { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .autopsy-strip { flex: 1; display: grid; grid-template-columns: 380px 260px 1fr; border: 1px solid var(--rule); border-left: 5px solid var(--vermilion); background: var(--surface); }
+    .autopsy-col-1 { padding: 22px 26px; border-right: 1px solid var(--rule); display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+    .autopsy-col-2 { padding: 22px 24px; border-right: 1px solid var(--rule); background: rgba(255, 77, 40, 0.06); display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+    .autopsy-col-3 { padding: 22px 30px; display: flex; flex-direction: column; justify-content: center; }
+
+    .s6-layout { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; min-height: 0; }
+    .case-step { display: grid; grid-template-columns: 1fr 24px 1fr; gap: 12px; align-items: center; padding: 14px 16px; border: 1px solid var(--rule); background: var(--bg); }
+    .ed-table { width: 100%; border-collapse: collapse; }
+    .ed-table th { text-align: left; padding: 13px 14px; font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; color: var(--brass); border-bottom: 1px solid var(--rule-strong); background: var(--surface-2); }
+    .ed-table td { padding: 15px 14px; font-size: 15.5px; line-height: 1.5; border-bottom: 1px solid var(--rule); vertical-align: top; }
+
+    .s7-ladder { display: grid; grid-template-columns: 1fr 1.18fr 1fr; gap: 24px; margin-bottom: 22px; flex: 1; }
+    .price-tier { border: 1px solid var(--rule-strong); background: var(--surface); padding: 28px 30px; display: flex; flex-direction: column; justify-content: space-between; }
+    .price-tier.hero-tier { border: 2px solid var(--brass); background: linear-gradient(180deg, rgba(217, 179, 114, 0.12) 0%, var(--surface) 42%); }
+    .s7-bottom-signals { display: grid; grid-template-columns: 260px repeat(3, 1fr); border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule); padding: 16px 0; gap: 22px; align-items: center; }
+
+    .preset-strip { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; flex-shrink: 0; }
+    .s8-terminal { flex: 1; display: grid; grid-template-columns: 44% 56%; gap: 26px; min-height: 0; }
+    .console-box { border: 1px solid var(--rule-strong); background: var(--surface); padding: 22px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .input-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field-label { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 13px; color: var(--muted); margin-bottom: 5px; }
+    .ed-input { width: 100%; padding: 10px 14px; background: var(--bg); border: 1px solid var(--rule-strong); color: var(--ink); font-family: var(--font-mono); font-size: 19px; font-weight: 700; outline: none; }
+    .ed-input:focus { border-color: var(--brass); }
+    input[type="range"].brass-range { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; background: var(--surface-2); cursor: pointer; }
+    input[type="range"].brass-range::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; background: var(--brass); border: 2px solid var(--bg); }
+    .prep-switch { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--rule-strong); }
+    .prep-opt { padding: 10px 8px; background: var(--bg); border: none; border-right: 1px solid var(--rule); color: var(--muted); font-family: var(--font-sans); font-size: 14px; font-weight: 600; cursor: pointer; }
+    .prep-opt:last-child { border-right: none; }
+    .prep-opt.active { background: var(--brass); color: var(--bg); font-weight: 700; }
+    .pnl-board { border: 1px solid var(--rule-strong); background: var(--surface); display: flex; flex-direction: column; justify-content: space-between; }
+    .pnl-head, .pnl-row { display: grid; grid-template-columns: 190px 115px 115px 125px 108px 108px 1fr; align-items: center; padding: 14px 18px; }
+    .pnl-head { background: var(--surface-2); border-bottom: 1px solid var(--rule-strong); font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; color: var(--brass); }
+    .pnl-row { border-bottom: 1px solid var(--rule); flex: 1; }
+    .health-bar-bg { width: 100%; height: 7px; background: var(--bg); border: 1px solid var(--rule); overflow: hidden; margin-bottom: 5px; }
+    .health-bar-fill { height: 100%; transition: width 0.25s ease; }
+
+    .s9-layout { flex: 1; display: grid; grid-template-columns: 42% 58%; gap: 34px; min-height: 0; }
+    .saas-ledger-item { padding: 18px 0; border-bottom: 1px solid var(--rule); display: grid; grid-template-columns: 155px 1fr; gap: 14px; }
+    .saas-ledger-item:last-child { border-bottom: none; }
+    .mod-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex: 1; }
+    .mod-box { border: 1px solid var(--rule-strong); background: var(--surface); padding: 24px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+
+    .s10-layout { flex: 1; display: grid; grid-template-columns: 54% 46%; gap: 32px; min-height: 0; }
+    .law-selector { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    .law-tab { text-align: left; padding: 15px 16px; background: var(--surface); border: 1px solid var(--rule); color: var(--muted); cursor: pointer; }
+    .law-tab:hover { border-color: var(--brass); color: var(--ink); }
+    .law-tab.active { background: var(--surface-2); border-color: var(--vermilion); color: var(--ink); box-shadow: inset 0 3px 0 var(--vermilion); }
+    .law-inspector { flex: 1; border: 1px solid var(--rule-strong); background: var(--surface); padding: 26px 30px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .acct-item { display: grid; grid-template-columns: 24px 1fr; gap: 14px; padding: 15px 18px; border: 1px solid var(--rule); background: var(--bg); cursor: pointer; }
+    .acct-item:hover { border-color: var(--brass); }
+    .acct-item.done { border-color: var(--sage); background: rgba(123, 196, 127, 0.08); }
+    .acct-box { width: 22px; height: 22px; border: 1px solid var(--muted); display: flex; align-items: center; justify-content: center; margin-top: 2px; font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: var(--bg); }
+    .acct-item.done .acct-box { background: var(--sage); border-color: var(--sage); }
+
+    .timeline-spine { display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; margin: 6px 0 24px 0; position: relative; }
+    .timeline-spine::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--rule-strong); }
+    .spine-node { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 12px; background: var(--bg); padding-right: 20px; width: fit-content; }
+    .timeline-cols { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-bottom: 20px; }
+    .phase-col { border: 1px solid var(--rule-strong); background: var(--surface); padding: 26px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+
+    /* ==========================================================================
+       10. BOTTOM FLOATING HUD, DRAWER & TOAST
+       ========================================================================== */
+    .hud {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: rgba(21, 20, 18, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(242, 236, 226, 0.18);
+      opacity: 0.85;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+    .hud:hover, .hud:focus-within { opacity: 1; border-color: rgba(217, 179, 114, 0.5); }
+    .hud-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; background: transparent; border: 1px solid transparent; color: var(--ink); font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .hud-btn:hover:not(:disabled) { border-color: var(--rule-strong); color: var(--brass); }
+    .hud-btn:disabled { opacity: 0.28; cursor: not-allowed; }
+    .hud-btn.is-active { border-color: var(--vermilion); color: var(--vermilion); background: var(--vermilion-soft); }
+    .hud-sep { width: 1px; height: 16px; background: var(--rule); }
+    .hud-counter { font-family: var(--font-mono); font-size: 13.5px; font-weight: 700; color: var(--muted); padding: 0 8px; min-width: 74px; text-align: center; }
+    .hud-counter strong { color: var(--ink); }
+
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(6, 6, 5, 0.74); backdrop-filter: blur(4px); z-index: 80; opacity: 0; pointer-events: none; transition: opacity 0.22s ease; }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer { position: fixed; top: 0; left: 0; width: 410px; max-width: 88vw; height: 100vh; background: #11100E; border-right: 1px solid var(--rule-strong); z-index: 90; transform: translateX(-100%); transition: transform 0.26s ease; display: flex; flex-direction: column; }
+    .drawer.open { transform: translateX(0); }
+    .drawer-item { width: 100%; text-align: left; padding: 14px 20px; background: transparent; border: none; border-bottom: 1px solid var(--rule); color: var(--muted); font-family: var(--font-sans); font-size: 15px; cursor: pointer; display: grid; grid-template-columns: 34px 1fr; gap: 10px; }
+    .drawer-item:hover { background: var(--surface-2); color: var(--ink); }
+    .drawer-item.active { background: var(--surface-2); color: var(--ink); border-left: 3px solid var(--vermilion); font-weight: 700; }
+
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      z-index: 150;
+      padding: 11px 22px;
+      background: #151412;
+      border: 1px solid var(--brass);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 760px) { .hud-hide { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="viewport" id="viewport">
+    <div class="stage" id="stage">
+      <!-- Subtle Film/Paper Grain Layer -->
+      <svg class="grain-layer" aria-hidden="true">
+        <filter id="paperGrain">
+          <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch" />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+        <rect width="100%" height="100%" filter="url(#paperGrain)" />
+      </svg>
+      <div class="editorial-guides" aria-hidden="true"></div>
+
+      <!-- ==================================================================
+           SLIDE 01｜封面海報
+           ================================================================== -->
+      <section class="slide" data-slide="1" data-title="封面海報：台灣輕備貨電商實戰手冊">
+        <div class="s1-grid">
+          <div class="s1-top-bar">
+            <span>DOSSIER NO. 2026-TW // INDEPENDENT BUSINESS EDITION</span>
+            <span>AS OF 2026.11 — TAIWAN E-COMMERCE FIELD MANUAL</span>
+          </div>
+          <div class="s1-left">
+            <div class="mono c-vermilion" style="font-size:14.5px;letter-spacing:0.2em;margin-bottom:16px;">ZERO-FLUFF SOURCING &amp; OMNI-CHANNEL PLAYBOOK</div>
+            <h1 class="s1-display-title" data-editable>台灣輕備貨電商<br /><span class="c-brass">硬核選品</span>與全通路實戰手冊</h1>
+            <p class="s1-sub" data-editable>專為「獨立商號＋會計團隊」設計：30 款免認證藍海 SKU 含參考圖與 1688 貨源連結、2026 新制費率精算、競品差評反殺與自研自動化管線。</p>
+            <div class="s1-actions">
+              <button type="button" class="btn-editorial-primary" onclick="goToSlide(4)">直達 30 款藍海 SKU 資料庫 →</button>
+              <button type="button" class="btn-editorial-ghost" onclick="goToSlide(8)">開啟 2026 毛利與 ROAS 終端</button>
+            </div>
+          </div>
+          <div class="s1-right">
+            <div class="s1-giant-year">26</div>
+            <div class="s1-stamp">
+              <div class="mono c-vermilion" style="font-size:12px;letter-spacing:0.22em;margin-bottom:6px;">OPERATING DOCTRINE</div>
+              <div class="serif" style="font-size:28px;font-weight:900;white-space:nowrap;" data-editable>不備貨測款 → 輕備貨放量</div>
+            </div>
+          </div>
+          <div class="s1-bottom-strip">
+            <div class="s1-metric"><div class="mono c-brass" style="font-size:30px;font-weight:700;">30 SKUs</div><div style="font-size:16px;color:var(--muted);margin-top:4px;">8 大免認證藍海分類＋實拍圖與 1688 連結</div></div>
+            <div class="s1-metric"><div class="mono c-vermilion" style="font-size:30px;font-weight:700;">6 PLATFORMS</div><div style="font-size:16px;color:var(--muted);margin-top:4px;">2026 實扣費率結構與戰場定位解剖</div></div>
+            <div class="s1-metric"><div class="mono c-sage" style="font-size:30px;font-weight:700;">0 CERT TRAP</div><div style="font-size:16px;color:var(--muted);margin-top:4px;">繞開 BSMI / NCC / PIF 2026.7 法規紅線</div></div>
+            <div class="s1-metric"><div class="mono c-ink" style="font-size:30px;font-weight:700;">LIVE P&amp;L</div><div style="font-size:16px;color:var(--muted);margin-top:4px;">五通路即時淨利與 Break-even ROAS 精算</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SLIDE 02｜2026 殘酷數學
+           ================================================================== -->
+      <section class="slide" data-slide="2" data-title="2026 殘酷數學：無貨源賣家死因解剖">
+        <div class="folio-header">
+          <div>
+            <div class="folio-kicker">02 // UNIT ECONOMICS REALITY CHECK</div>
+            <h2 class="folio-title" data-editable>2026 殘酷數學：為什麼 90% 無貨源賣家會賠死</h2>
+          </div>
+          <div class="folio-meta">SHOPEE 2026.12.11 RULE<br />TAX &amp; MARGIN THRESHOLD</div>
+        </div>
+        <div class="s2-layout">
+          <div class="s2-poster-box">
+            <div>
+              <div class="mono c-vermilion" style="font-size:14px;letter-spacing:0.15em;margin-bottom:14px;">SHOPEE PRE-ORDER EFFECTIVE TAKE RATE</div>
+              <div class="s2-giant-stat" data-editable>16.5%–20.5%</div>
+              <p style="font-size:19px;color:var(--ink);margin-top:16px;line-height:1.55;" data-editable>蝦皮不備貨預購「實扣總抽成」：未計廣告費前，每賣 NT$1,000 先被抽走 NT$165～205。</p>
+            </div>
+            <div style="border-top:1px solid var(--rule-strong);padding-top:26px;">
+              <div class="mono c-brass" style="font-size:13.5px;letter-spacing:0.14em;margin-bottom:8px;">SHIPPING PLAN BREAKPOINT // 方案生死分界線</div>
+              <div style="display:flex;align-items:baseline;gap:16px;">
+                <span class="mono c-ink" style="font-size:56px;font-weight:700;">NT$1,000</span>
+                <span class="tag tag-brass">定價跨過即省抽成</span>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;">
+                <div style="padding:14px 16px;border:1px solid var(--rule);background:var(--bg);"><div class="mono c-muted" style="font-size:13px;">售價 ≤ NT$1,000</div><div style="font-size:17px;font-weight:700;margin-top:4px;">必選方案一 <span class="mono c-brass">6%</span></div></div>
+                <div style="padding:14px 16px;border:1px solid var(--sage);background:var(--sage-soft);"><div class="mono c-sage" style="font-size:13px;">售價 &gt; NT$1,000</div><div style="font-size:17px;font-weight:700;margin-top:4px;">必選方案二 <span class="mono c-sage">固定 $60</span></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="s2-columns">
+            <div class="s2-rule-item">
+              <div class="editorial c-vermilion" style="font-size:58px;line-height:0.85;font-style:italic;">01</div>
+              <div>
+                <h3 class="serif" style="font-size:26px;margin-bottom:8px;" data-editable>售價 &lt; NT$390 直接淘汰：低客單在 2026 必死無疑</h3>
+                <p style="font-size:17.5px;color:var(--muted);line-height:1.6;" data-editable>2026 強制免運 <strong class="c-ink">6%</strong>＋金流 <strong class="c-ink">2.5%</strong>＋分類成交 <strong class="c-ink">5–9%</strong>＋預購服務費 <strong class="c-vermilion">2–3%</strong>（2026/12/11 起備貨 2 天 2%、3 天以上 3%）＋電子發票約 <strong class="c-ink">$2.5</strong>。</p>
+                <div class="fee-stack-bar">
+                  <div class="fee-seg" style="width:30%;background:var(--brass);">免運 6%</div>
+                  <div class="fee-seg" style="width:13%;background:#B69B6A;">金流 2.5%</div>
+                  <div class="fee-seg" style="width:38%;background:var(--ink);">分類 5–9%</div>
+                  <div class="fee-seg" style="width:19%;background:var(--vermilion);color:var(--ink);">預購 2–3%</div>
+                </div>
+              </div>
+            </div>
+            <div class="s2-rule-item">
+              <div class="editorial c-brass" style="font-size:58px;line-height:0.85;font-style:italic;">02</div>
+              <div>
+                <h3 class="serif" style="font-size:26px;margin-bottom:8px;" data-editable>獨立商號最大死穴：「進項黑洞」吃光營所稅</h3>
+                <p style="font-size:17.5px;color:var(--muted);line-height:1.6;" data-editable>走私人包稅快遞拿不到海關正式報單，開電子發票給買家會造成<strong class="c-vermilion">「全額銷項、零合法進項」</strong>。<strong class="c-sage">解方：測出週銷 5 單潛力品，立即走正式商業報關進貨。</strong></p>
+              </div>
+            </div>
+            <div class="s2-rule-item">
+              <div class="editorial c-sage" style="font-size:58px;line-height:0.85;font-style:italic;">03</div>
+              <div>
+                <h3 class="serif" style="font-size:26px;margin-bottom:8px;" data-editable>零容忍高退貨與強制認證品，專打四維藍海</h3>
+                <p style="font-size:17.5px;color:var(--muted);line-height:1.6;" data-editable>封殺服飾尺碼、帶電無線 3C、2026/7 新制 PIF 美妝；100% 鎖定<strong class="c-ink">「免認證 × 高資訊差 × 精準型號 × 高情緒價值」</strong>藍海，起手毛利率鎖定 ≥ 50%。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SLIDE 03｜台灣 6 大平台戰場解剖
+           ================================================================== -->
+      <section class="slide" data-slide="3" data-title="台灣 6 大平台戰場解剖（互動檢視）">
+        <div class="folio-header">
+          <div>
+            <div class="folio-kicker">03 // OMNI-CHANNEL BATTLEFIELD DISSECTION</div>
+            <h2 class="folio-title" data-editable>台灣 6 大平台戰場解剖：費率、門檻與切入品類</h2>
+          </div>
+          <div class="folio-meta">CLICK LEFT INDEX TO INSPECT<br />2026 LIVE FEE &amp; STRATEGY</div>
+        </div>
+        <div class="s3-layout">
+          <div class="platform-rail" id="platform-rail"></div>
+          <div class="platform-stage" id="platform-stage">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px;">
+              <div>
+                <div class="mono c-brass" id="p-code" style="font-size:13.5px;letter-spacing:0.15em;margin-bottom:6px;"></div>
+                <h3 class="serif" id="p-name" style="font-size:44px;font-weight:900;"></h3>
+              </div>
+              <div style="text-align:right;">
+                <div class="mono c-muted" style="font-size:13px;margin-bottom:4px;">2026 實扣費率區間</div>
+                <div class="mono c-vermilion" id="p-rate" style="font-size:36px;font-weight:700;"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+                <span class="mono c-muted" style="font-size:13px;">FEE COMPOSITION // 費用拆解</span>
+                <span class="mono c-ink" id="p-fee-detail" style="font-size:14px;"></span>
+              </div>
+              <div id="p-fee-bar" style="width:100%;height:15px;background:var(--bg);border:1px solid var(--rule-strong);display:flex;overflow:hidden;"></div>
+            </div>
+            <div class="p-stat-strip">
+              <div><div class="mono c-muted" style="font-size:13px;margin-bottom:6px;">買家消費畫像</div><div id="p-persona" style="font-size:17px;line-height:1.5;"></div></div>
+              <div style="border-left:1px solid var(--rule);padding-left:20px;"><div class="mono c-muted" style="font-size:13px;margin-bottom:6px;">備貨容忍度</div><div id="p-stock" style="font-size:17px;line-height:1.5;"></div></div>
+              <div style="border-left:1px solid var(--rule);padding-left:20px;"><div class="mono c-muted" style="font-size:13px;margin-bottom:6px;">獨立商號門檻</div><div id="p-biz" style="font-size:17px;line-height:1.5;color:var(--brass);font-weight:700;"></div></div>
+            </div>
+            <div style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:24px;flex:1;">
+              <div style="border:1px solid var(--rule);background:var(--bg);padding:20px 24px;">
+                <div class="mono c-sage" style="font-size:13px;letter-spacing:0.12em;margin-bottom:12px;">OPTIMAL ENTRY NICHES // 最適合切入品類</div>
+                <ul id="p-niches" style="list-style:none;display:flex;flex-direction:column;gap:12px;font-size:17px;line-height:1.5;"></ul>
+              </div>
+              <div style="border:1px solid rgba(255,77,40,0.45);background:var(--vermilion-soft);padding:20px 24px;">
+                <div class="mono c-vermilion" style="font-size:13px;letter-spacing:0.12em;margin-bottom:12px;">FATAL PITFALLS // 實戰致命坑點</div>
+                <p id="p-pitfall" style="font-size:17px;line-height:1.65;color:var(--ink);"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SLIDE 04｜核心王牌（預設開啟 ACTIVE）：30 款免認證台灣藍海選品資料庫
+           ================================================================== -->
+      <section class="slide active" data-slide="4" data-title="核心王牌：30 款免認證藍海 SKU 資料庫">
+        <div class="folio-header">
+          <div>
+            <div class="folio-kicker">04 // DEEP RESEARCH SOURCING TERMINAL — 30 VERIFIED BLUE-OCEAN SKUS</div>
+            <h2 class="folio-title" data-editable>30 款免認證台灣藍海選品資料庫</h2>
+          </div>
+          <div class="folio-meta">8 NICHES ・ ZERO BSMI / NCC / PIF<br />REAL PRODUCT PHOTOS &amp; 1688 DIRECT URL</div>
+        </div>
+
+        <!-- 9 顆大字分類按鈕 + 即時關鍵字搜尋框 -->
+        <div class="s4-toolbar">
+          <div class="s4-filter-bar" id="sku-cat-bar">
+            <button type="button" class="cat-pill active" data-cat="all">全部 30 款</button>
+            <button type="button" class="cat-pill" data-cat="DSK">桌搭/鍵盤 (4)</button>
+            <button type="button" class="cat-pill" data-cat="HOM">租屋/收納 (4)</button>
+            <button type="button" class="cat-pill" data-cat="PRT">專車/耗材 (4)</button>
+            <button type="button" class="cat-pill" data-cat="CMP">露營黑化 (4)</button>
+            <button type="button" class="cat-pill" data-cat="COL">收藏/卡牌 (4)</button>
+            <button type="button" class="cat-pill" data-cat="B2B">市集/B2B (4)</button>
+            <button type="button" class="cat-pill" data-cat="PET">寵物照護 (3)</button>
+            <button type="button" class="cat-pill" data-cat="COF">手沖咖啡 (3)</button>
+          </div>
+          <div class="s4-search-wrap">
+            <svg class="s4-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path>
+            </svg>
+            <input id="sku-search" class="s4-search-input" type="text" placeholder="搜尋品名 / SKU / 關鍵字..." aria-label="搜尋選品" />
+            <button type="button" id="sku-search-clear" class="s4-search-clear" aria-label="清除搜尋">✕</button>
+          </div>
+        </div>
+
+        <div class="s4-split">
+          <!-- 左側 45%：帶 52x52 縮圖大字報價清單 -->
+          <div class="sku-ledger-wrap">
+            <div class="sku-ledger-head">
+              <span>參考圖</span>
+              <span>SKU ID</span>
+              <span>商品名稱</span>
+              <span style="text-align:right;">1688</span>
+              <span style="text-align:right;">建議售價</span>
+              <span style="text-align:right;">淨利率</span>
+            </div>
+            <div class="sku-ledger-body scroll-pane" id="sku-ledger-body"></div>
+          </div>
+
+          <!-- 右側 55%：高資訊密度 Deep Research 檔案夾 -->
+          <div class="sku-dossier" id="sku-dossier">
+            <!-- Top Hero Row: 230x230 Photo + Info & 1688 Direct URL -->
+            <div class="dossier-hero">
+              <div class="dossier-img-frame" id="d-img-trigger" role="button" tabindex="0" aria-label="點擊放大參考圖">
+                <img id="d-img" src="" alt="商品參考圖" referrerpolicy="no-referrer" />
+                <span class="dossier-zoom-badge">點擊放大參考圖 🔍</span>
+              </div>
+
+              <div class="dossier-hero-info">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;">
+                    <span class="mono c-vermilion" id="d-id" style="font-size:15px;font-weight:700;letter-spacing:0.1em;">DSK-01</span>
+                    <span class="tag tag-sage" id="d-cat-label" style="font-size:14px;padding:4px 12px;">桌搭/鍵盤</span>
+                  </div>
+                  <h3 class="serif" id="d-name" style="font-size:27px;line-height:1.25;margin-bottom:7px;"></h3>
+                  <p id="d-spec" style="font-size:16.5px;color:var(--muted);line-height:1.5;"></p>
+                </div>
+
+                <!-- 1688 貨源直達區 -->
+                <div class="sourcing-box">
+                  <div class="sourcing-btn-row">
+                    <a id="d-1688-link" class="btn-brass-1688" href="#" target="_blank" rel="noopener noreferrer">前往 1688 商品頁搜尋 ↗</a>
+                    <button type="button" id="d-copy-1688" class="btn-copy-kw">複製 1688 搜尋詞</button>
+                  </div>
+                  <a id="d-1688-url-preview" class="url-preview-link" href="#" target="_blank" rel="noopener noreferrer"></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4-Column Financial Waterfall -->
+            <div class="dossier-waterfall">
+              <div class="wf-cell">
+                <div class="mono c-muted" style="font-size:13px;">1688 進價</div>
+                <div class="mono c-ink" id="d-rmb" style="font-size:25px;font-weight:700;margin-top:3px;line-height:1.15;"></div>
+                <div class="mono c-dim" id="d-weight" style="font-size:13px;margin-top:3px;"></div>
+              </div>
+              <div class="wf-cell">
+                <div class="mono c-muted" style="font-size:13px;">正式報關落地</div>
+                <div class="mono c-brass" id="d-landed" style="font-size:25px;font-weight:700;margin-top:3px;line-height:1.15;"></div>
+                <div class="mono c-dim" style="font-size:13px;margin-top:3px;">含海空運＋稅</div>
+              </div>
+              <div class="wf-cell">
+                <div class="mono c-muted" style="font-size:13px;">台灣建議售價</div>
+                <div class="mono c-ink" id="d-price" style="font-size:25px;font-weight:700;margin-top:3px;line-height:1.15;"></div>
+                <div class="mono c-dim" style="font-size:13px;margin-top:3px;">避開低價紅海</div>
+              </div>
+              <div class="wf-cell" style="background:var(--sage-soft);">
+                <div class="mono c-sage" style="font-size:13px;">單筆預估淨利 / 率</div>
+                <div class="mono c-sage" id="d-profit" style="font-size:25px;font-weight:700;margin-top:3px;line-height:1.15;"></div>
+                <div class="mono c-sage" id="d-margin" style="font-size:13px;margin-top:3px;font-weight:700;"></div>
+              </div>
+            </div>
+
+            <!-- Competitor 1-3 Star Pain Point -->
+            <div style="border-left:4px solid var(--vermilion);background:var(--bg);padding:13px 16px;">
+              <div class="mono c-vermilion" style="font-size:13px;font-weight:700;letter-spacing:0.1em;margin-bottom:5px;">COMPETITOR 1–3★ PAIN POINT // 競品差評反殺切入點</div>
+              <div id="d-pain" style="font-size:17px;font-weight:700;line-height:1.5;color:var(--ink);"></div>
+            </div>
+
+            <!-- Bottom 2-Column Info Strip -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+              <div style="border:1px solid var(--rule);background:var(--bg);padding:12px 15px;">
+                <div class="mono c-brass" style="font-size:13px;font-weight:700;margin-bottom:7px;">TAIWAN SEO KEYWORDS // 台灣長尾關鍵字</div>
+                <div id="d-keywords" style="display:flex;flex-wrap:wrap;gap:7px;"></div>
+              </div>
+              <div style="border:1px solid var(--rule);background:var(--bg);padding:12px 15px;">
+                <div class="mono c-brass" style="font-size:13px;font-weight:700;margin-bottom:7px;">TEST → SCALE ROUTE // 測款到放量通路</div>
+                <div id="d-route" style="font-size:15.5px;line-height:1.5;color:var(--ink);"></div>
+              </div>
+            </div>
+
+            <!-- Footer Action Bar -->
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:10px;border-top:1px solid var(--rule);">
+              <div style="font-size:15px;color:var(--muted);line-height:1.45;">
+                <strong class="c-sage">合規確認：</strong><span id="d-compliance"></span>
+              </div>
+              <button type="button" class="btn-editorial-primary" id="btn-send-calc" style="padding:12px 20px;font-size:15.5px;flex-shrink:0;">
+                帶入第 8 頁毛利引擎精算 →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SLIDE 05｜紅海墳場解剖
+           ================================================================== -->
+      <section class="slide" data-slide="5" data-title="紅海墳場解剖：4 大虧損與罰款黑洞">
+        <div class="folio-header">
+          <div>
+            <div class="folio-kicker" style="color:var(--vermilion);">05 // RED OCEAN AUTOPSY — DO NOT TOUCH</div>
+            <h2 class="folio-title" data-editable>紅海墳場解剖：4 大虧損與百萬罰款黑洞</h2>
+          </div>
+          <div class="folio-meta">MORTALITY REPORT<br />STRICT EXCLUSION LIST</div>
+        </div>
+        <div class="autopsy-stack">
+          <div class="autopsy-strip">
+            <div class="autopsy-col-1"><div class="mono c-vermilion" style="font-size:12.5px;">CASE 01 // MARGIN COLLAPSE</div><h3 class="serif" style="font-size:25px;" data-editable>百元 3C 配件（手機殼／玻璃貼）</h3></div>
+            <div class="autopsy-col-2"><div class="mono c-muted" style="font-size:13px;">實算單筆損益</div><div class="mono c-vermilion" style="font-size:32px;font-weight:700;">-NT$18 ~ -32</div></div>
+            <div class="autopsy-col-3"><div style="font-size:17px;line-height:1.6;" data-editable>售價 NT$149，扣除蝦皮 2026 免運＋金流＋分類＋預購費及包材人工直接淨損。全類目已被跨境直郵與深圳工廠店捲到零毛利。</div></div>
+          </div>
+          <div class="autopsy-strip">
+            <div class="autopsy-col-1"><div class="mono c-vermilion" style="font-size:12.5px;">CASE 02 // RETURN STOCK KILLER</div><h3 class="serif" style="font-size:25px;" data-editable>無品牌快時尚服飾（素T／女裝）</h3></div>
+            <div class="autopsy-col-2"><div class="mono c-muted" style="font-size:13px;">平均退換貨率</div><div class="mono c-vermilion" style="font-size:32px;font-weight:700;">22% – 30%</div></div>
+            <div class="autopsy-col-3"><div style="font-size:17px;line-height:1.6;" data-editable>尺碼不合、色差導致極高鑑賞期退貨。不備貨模式無法把退件退回中國批發市場，退貨全部變成斷碼呆料吃光現金流。</div></div>
+          </div>
+          <div class="autopsy-strip">
+            <div class="autopsy-col-1"><div class="mono c-vermilion" style="font-size:12.5px;">CASE 03 // 2026.7 PIF MANDATE</div><h3 class="serif" style="font-size:25px;" data-editable>無 PIF 韓系美妝與保養品</h3></div>
+            <div class="autopsy-col-2"><div class="mono c-muted" style="font-size:13px;">法定罰鍰金額</div><div class="mono c-vermilion" style="font-size:29px;font-weight:700;">NT$1萬 – 100萬</div></div>
+            <div class="autopsy-col-3"><div style="font-size:17px;line-height:1.6;" data-editable>2026/7/1 起一般化妝品全面強制食藥署登錄（NT$800/件）＋16 項安全資料 PIF 檔案（須合格簽署人員簽署）。無證代發必遭重罰。</div></div>
+          </div>
+          <div class="autopsy-strip">
+            <div class="autopsy-col-1"><div class="mono c-vermilion" style="font-size:12.5px;">CASE 04 // BSMI &amp; NCC AMBUSH</div><h3 class="serif" style="font-size:25px;" data-editable>1688 無證白牌無線／插電小家電</h3></div>
+            <div class="autopsy-col-2"><div class="mono c-muted" style="font-size:13px;">法定罰鍰金額</div><div class="mono c-vermilion" style="font-size:29px;font-weight:700;">NT$10萬 – 200萬</div></div>
+            <div class="autopsy-col-3"><div style="font-size:17px;line-height:1.6;" data-editable>藍牙耳機、USB 充電小風扇、行動電源、無線滑鼠均落入 NCC / BSMI 應施檢驗範圍，職業檢舉人每日巡場蝦皮，切勿對賭。</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SLIDE 06｜差評反殺 × 競品誠實矩陣
+           ================================================================== -->
+      <section class="slide" data-slide="6" data-title="選品實戰：差評反殺 × 競品誠實矩陣">
+        <div class="folio-header">
+          <div>
+            <div class="folio-kicker">06 // REVIEW MONITORING &amp; COMPETITIVE POSITIONING</div>
+            <h2 class="folio-title" data-editable>選品實戰方法論：差評反殺 × 競品誠實矩陣</h2>
+          </div>
+          <div class="folio-meta">CASE STUDY: DSK-03<br />BENCHMARK AS OF 2026/11</div>
+        </div>
+        <div class="s6-layout">
+          <div style="border:1px solid var(--rule-strong);background:var(--surface);padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span class="tag tag-vermilion">REVIEW COUNTER-ATTACK</span>
+                <span class="mono c-sage" style="font-size:13.5px;font-weight:700;">TARGET: 月銷 300 單改良爆款</span>
+              </div>
+              <h3 class="serif" style="font-size:25px;" data-editable>示範品：免打孔夾桌式桌下理線架 (DSK-03)</h3>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div class="case-step">
+                <div><div class="mono c-vermilion" style="font-size:12px;margin-bottom:4px;">競品負評 #1</div><div style="font-size:15.5px;">「薄鐵網放一顆大延長線就變形垂頭」</div></div>
+                <div class="mono c-brass" style="text-align:center;">→</div>
+                <div><div class="mono c-sage" style="font-size:12px;margin-bottom:4px;">1688 指定升級＋首圖 #1</div><div style="font-size:15.5px;">指定 <strong>1.5mm 加厚冷軋鋼</strong>，首圖放「承重 10kg 實測不變形」。</div></div>
+              </div>
+              <div class="case-step">
+                <div><div class="mono c-vermilion" style="font-size:12px;margin-bottom:4px;">競品負評 #2</div><div style="font-size:15.5px;">「鐵夾鎖太緊把萬元實木升降桌刮花」</div></div>
+                <div class="mono c-brass" style="text-align:center;">→</div>
+                <div><div class="mono c-sage" style="font-size:12px;margin-bottom:4px;">1688 指定升級＋首圖 #2</div><div style="font-size:15.5px;">雙面加貼 <strong>3mm 加厚防滑矽膠墊</strong>，主打「升降桌零刮傷」。</div></div>
+              </div>
+              <div class="case-step">
+                <div><div class="mono c-vermilion" style="font-size:12px;margin-bottom:4px;">競品負評 #3</div><div style="font-size:15.5px;">「電線插頭太大穿不過去、沒有中文圖」</div></div>
+                <div class="mono c-brass" style="text-align:center;">→</div>
+                <div><div class="mono c-sage" style="font-size:12px;margin-bottom:4px;">在地體驗＋首圖 #3</div><div style="font-size:15.5px;">挑選<strong>雙側開放大走線口</strong>版本，隨貨附繁中圖解安裝小卡。</div></div>
+              </div>
+            </div>
+            <div style="border-top:1px solid var(--rule);padding-top:14px;font-size:15px;color:var(--muted);line-height:1.5;">
+              <strong class="c-brass">24H 負評異常監控 SOP：</strong>同款 7 天內連收 2 則同因負評立即品檢；2H 內主動免運補寄化解，連 3 單瑕疵即換廠。
+            </div>
+          </div>
+
+          <div style="border:1px solid var(--rule-strong);background:var(--surface);padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span class="tag tag-brass">HONEST COMPETITIVE MATRIX</span>
+                <span class="mono c-muted" style="font-size:12.5px;">AS OF 2026/11</span>
+              </div>
+              <h3 class="serif" style="font-size:25px;" data-editable>三方誠實定位對比：切進原廠 45–60% 甜蜜帶</h3>
+            </div>
+            <table class="ed-table">
+              <thead>
+                <tr>
+                  <th style="width:20%;">維度</th>
+                  <th style="width:26%;">中國跨境／白牌</th>
+                  <th style="width:30%;color:var(--ink);background:rgba(217,179,114,0.16);">你的獨立商號（改良輕備貨）</th>
+                  <th style="width:24%;">台灣大品牌</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="mono c-muted">價格帶</td><td>極低價（100% 紅海）</td><td style="background:rgba(217,179,114,0.06);"><strong class="c-brass">原廠的 45%–60%</strong></td><td>品牌高溢價</td></tr>
+                <tr><td class="mono c-muted">發票報帳</td><td class="c-vermilion">無台灣統編發票</td><td style="background:rgba(217,179,114,0.06);"><strong class="c-sage">合法開立電子發票</strong></td><td>流程繁瑣</td></tr>
+                <tr><td class="mono c-muted">出貨售後</td><td>7–14 天、難退貨</td><td style="background:rgba(217,179,114,0.06);"><strong class="c-ink">爆款轉 24H 現貨＋在地售後</strong></td><td>24H 現貨</td></tr>
+                <tr><td class="mono c-muted">規格迭代</td><td>公版薄料無改良</td><td style="background:rgba(217,179,114,0.06);"><strong class="c-ink">專攻差評痛點指定加厚</strong></td><td>不理冷門款</td></tr>
+                <tr><td class="mono c-muted">誠實邊界</td><td>極致便宜與海量</td><td style="background:rgba(217,179,114,0.06);color:var(--muted);">不拚百元低價、不做無證電器</td><td>知名度最高</td></tr>
+              </tbody>
+            </table>
+            <div style="padding:14px 18px;border:1px solid rgba(123,196,127,0.45);background:var(--sage-soft);font-size:15.5px;line-height:1.5;">
+              <strong class="c-sage">戰略結論：</strong>用「台灣現貨發票＋解決痛點的改良規格＋半價原廠體驗」精準收割中產與企業報帳客群。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SLIDE 07｜價值定價與三階套組
+           ================================================================== -->
+      <section class="slide" data-slide="7" data-title="定價與毛利放大：三階套組打穿 NT$1,000">
+        <div class="folio-header">
+          <div>
+            <div class="folio-kicker">07 // VALUE-BASED PRICING &amp; TIER ARCHITECTURE</div>
+            <h2 class="folio-title" data-editable>跳出成本加成：用 Good / Better / Best 打穿 NT$1,000</h2>
+          </div>
+          <div class="folio-meta">DEMO: 桌搭磁吸理線系統<br />ANCHORING + PLAN-2 ARBITRAGE</div>
+        </div>
+        <div class="s7-ladder">
+          <div class="price-tier">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><span class="tag">GOOD // 基礎單品</span><span class="mono c-muted" style="font-size:13px;">蝦皮方案一 6%</span></div>
+              <div class="mono" style="font-size:54px;font-weight:700;margin-bottom:8px;">NT$590</div>
+              <div style="font-size:16px;color:var(--muted);margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--rule);">承接比價客・建立入門基準價</div>
+              <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;font-size:17px;">
+                <li><span class="c-muted">01 —</span> 1.5mm 加厚冷軋鋼理線槽 ×1</li>
+                <li><span class="c-muted">02 —</span> 雙面防刮矽膠桌夾保護墊</li>
+                <li><span class="c-muted">03 —</span> 繁體中文圖解安裝卡＋電子發票</li>
+              </ul>
+            </div>
+            <div style="padding-top:16px;border-top:1px solid var(--rule);font-size:15px;color:var(--muted);">讓預算有限者進場，並在視覺上襯托 Better 方案超高性價比。</div>
+          </div>
+          <div class="price-tier hero-tier">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><span class="tag tag-brass">★ BETTER // 主推獲利引擎</span><span class="tag tag-sage">方案二固定 $60</span></div>
+              <div class="mono c-brass" style="font-size:62px;font-weight:700;line-height:1;margin-bottom:10px;">NT$1,090</div>
+              <div style="font-size:16px;color:var(--brass);font-weight:700;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid rgba(217,179,114,0.3);">刻意跨過 NT$1,000 生死線，毛利率直跳 +7.4%</div>
+              <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;font-size:17.5px;">
+                <li><span class="c-brass">★ —</span> 加厚鋼槽本體 ×1（含矽膠墊）</li>
+                <li><span class="c-brass">★ —</span> <strong>磁吸矽膠束線扣 6 入組</strong>（成本僅 ¥4）</li>
+                <li><span class="c-brass">★ —</span> <strong>延長線無痕固定滑片 ×2</strong>（成本僅 ¥3）</li>
+                <li><span class="c-brass">★ —</span> 一次解決「變壓器＋雜線」全桌面痛點</li>
+              </ul>
+            </div>
+            <div style="padding:14px 16px;background:rgba(12,11,10,0.78);border:1px solid rgba(217,179,114,0.38);font-size:15px;line-height:1.55;">
+              <strong class="c-sage">費率套利數學：</strong>蝦皮免運鎖死在 <strong>NT$60 封頂（佔比降至 5.5%）</strong>，包材與人工同步攤薄。
+            </div>
+          </div>
+          <div class="price-tier">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><span class="tag">BEST // 頂配雙桌組</span><span class="mono c-sage" style="font-size:13px;">免運佔比僅 3.2%</span></div>
+              <div class="mono" style="font-size:54px;font-weight:700;margin-bottom:8px;">NT$1,880</div>
+              <div style="font-size:16px;color:var(--muted);margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--rule);">高價格錨點・鎖定雙螢幕與工作室</div>
+              <ul style="list-style:none;display:flex;flex-direction:column;gap:12px;font-size:17px;">
+                <li><span class="c-brass">01 —</span> 加厚鋼槽本體 ×2（左右雙側串聯）</li>
+                <li><span class="c-brass">02 —</span> 磁吸束線扣 12 入＋束線帶 2m</li>
+                <li><span class="c-brass">03 —</span> 霧黑防塵集線盒 ×1＋統編報帳</li>
+              </ul>
+            </div>
+            <div style="padding-top:16px;border-top:1px solid var(--rule);font-size:15px;color:var(--muted);">用 $1,880 拉高心理錨點，促使大多數買家秒選 $1,090 主推組。</div>
+          </div>
+        </div>
+        <div class="s7-bottom-signals">
+          <div><div class="mono c-vermilion" style="font-size:12.5px;">PRICING DISCIPLINE</div><div class="serif" style="font-size:22px;margin-top:4px;">何時該啟動漲價？</div></div>
+          <div style="font-size:15.5px;color:var(--muted);line-height:1.5;"><strong class="c-ink">訊號 1｜聊聊轉換率 &gt; 40%</strong><br />代表低估感知價值，先對新組合試調 +10%。</div>
+          <div style="font-size:15.5px;color:var(--muted);line-height:1.5;"><strong class="c-ink">訊號 2｜連續 30 單零議價</strong><br />沒人嫌貴就是定太低，升級配件包裝順勢拉價。</div>
+          <div style="font-size:15.5px;color:var(--muted);line-height:1.5;"><strong class="c-ink">訊號 3｜競品缺貨或跟漲</strong><br />老客維持賣貨便私域價，主流商城漸進調價。</div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SLIDE 08｜2026 全通路即時毛利與 ROAS 精算引擎
+           ================================================================== -->
+      <section class="slide" data-slide="8" data-title="2026 全通路即時毛利與 ROAS 精算引擎">
+        <div class="folio-header" style="margin-bottom:12px;padding-bottom:10px;">
+          <div>
+            <div class="folio-kicker">08 // FINANCIAL TERMINAL — LIVE MARGIN &amp; BREAK-EVEN ROAS</div>
+            <h2 class="folio-title" data-editable>2026 全通路即時毛利與 ROAS 精算引擎</h2>
+          </div>
+          <div class="folio-meta" id="calc-loaded-sku">ACTIVE PRESET: DSK-01 CNC 鋁手托</div>
+        </div>
+        <div class="preset-strip">
+          <span class="mono c-brass" style="font-size:13px;font-weight:700;">QUICK LOAD:</span>
+          <button type="button" class="cat-pill preset-btn active" data-sku="DSK-01">CNC 鋁手托 (¥48/$1080)</button>
+          <button type="button" class="cat-pill preset-btn" data-sku="HOM-01">蜂巢遮光簾 (¥55/$1180)</button>
+          <button type="button" class="cat-pill preset-btn" data-sku="CMP-01">IGT 鋁桌板 (¥38/$890)</button>
+          <button type="button" class="cat-pill preset-btn" data-sku="COL-02">PSA 鋁防潮箱 (¥68/$1480)</button>
+          <button type="button" class="cat-pill preset-btn" data-sku="PET-01">貓咪吸盤吊床 (¥42/$980)</button>
+          <button type="button" class="cat-pill preset-btn" data-sku="COF-03">黑胡桃壓粉座 (¥52/$1180)</button>
+        </div>
+        <div class="s8-terminal">
+          <div class="console-box">
+            <div class="input-pair">
+              <div><div class="field-label"><span>1688 拿貨價 (RMB ¥)</span></div><input id="c-rmb" class="ed-input" type="number" min="1" step="1" value="48" /></div>
+              <div><div class="field-label"><span>匯率 (RMB → TWD)</span></div><input id="c-fx" class="ed-input" type="number" min="3.5" max="6" step="0.05" value="4.55" /></div>
+            </div>
+            <div class="input-pair">
+              <div><div class="field-label"><span>單件重量 (kg)</span><span class="c-brass" id="lbl-weight">0.65 kg</span></div><input id="c-weight" class="ed-input" type="number" min="0.05" max="30" step="0.05" value="0.65" /></div>
+              <div><div class="field-label"><span>正式報關運費 (TWD/kg)</span></div><input id="c-freight" class="ed-input" type="number" min="30" max="300" step="5" value="85" /></div>
+            </div>
+            <div class="input-pair">
+              <div><div class="field-label"><span>關稅＋進口營業稅 (%)</span><span class="c-brass" id="lbl-tax">5%</span></div><input id="c-tax" class="brass-range" type="range" min="0" max="20" step="1" value="5" style="margin-top:12px;" /></div>
+              <div><div class="field-label"><span>台灣包材與人工 (TWD)</span></div><input id="c-pack" class="ed-input" type="number" min="0" max="300" step="5" value="25" /></div>
+            </div>
+            <div class="input-pair">
+              <div><div class="field-label"><span class="c-brass">台灣預計售價 (NT$)</span></div><input id="c-price" class="ed-input" type="number" min="99" max="50000" step="10" value="1080" style="border-color:var(--brass);color:var(--brass);" /></div>
+              <div><div class="field-label"><span>蝦皮分類成交費率</span><span class="c-brass" id="lbl-catfee">6.0%</span></div><input id="c-catfee" class="brass-range" type="range" min="3" max="9" step="0.5" value="6" style="margin-top:12px;" /></div>
+            </div>
+            <div>
+              <div class="field-label"><span>蝦皮備貨狀態（2026/12/11 新制）</span></div>
+              <div class="prep-switch" id="c-prep-switch">
+                <button type="button" class="prep-opt active" data-prep="0">輕備貨現貨 (0%)</button>
+                <button type="button" class="prep-opt" data-prep="2">較長備貨 2 天 (2%)</button>
+                <button type="button" class="prep-opt" data-prep="3">較長備貨 3 天+ (3%)</button>
+              </div>
+            </div>
+            <div id="c-plan-banner" style="padding:12px 16px;border:1px solid var(--sage);background:var(--sage-soft);font-size:15px;line-height:1.5;"></div>
+          </div>
+
+          <div class="pnl-board">
+            <div class="pnl-head">
+              <span>銷售平台</span><span>落地總成本</span><span>平台實扣費</span><span>單筆淨利</span><span>淨利率</span><span>保本 ROAS</span><span>健康度</span>
+            </div>
+            <div id="pnl-rows" style="flex:1;display:flex;flex-direction:column;"></div>
+            <div style="padding:13px 18px;background:var(--bg);border-top:1px solid var(--rule-strong);display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted);">
+              <span><strong class="c-sage">● ≥35% 黃金區</strong> &nbsp; <strong class="c-brass">● 20–34% 警戒區</strong> &nbsp; <strong class="c-vermilion">● &lt;20% 淘汰紅區</strong></span>
+              <span class="mono">Break-even ROAS = 1 ÷ 淨利率</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SLIDE 09｜工具架構：現成 SaaS vs 自研 4 大護城河
+           ================================================================== -->
+      <section class="slide" data-slide="9" data-title="工具架構：現成 SaaS vs 自研 4 大護城河">
+        <div class="folio-header">
+          <div>
+            <div class="folio-kicker">09 // TECHNICAL BLUEPRINT — BUY VS. BUILD</div>
+            <h2 class="folio-title" data-editable>工具架構：現成 SaaS vs. 自研 4 大本土護城河</h2>
+          </div>
+          <div class="folio-meta">ZERO REINVENTION<br />CUSTOM AUTOMATION MOAT</div>
+        </div>
+        <div class="s9-layout">
+          <div style="border:1px solid var(--rule-strong);background:var(--surface);padding:26px 28px;">
+            <div class="mono c-brass" style="font-size:13px;letter-spacing:0.14em;margin-bottom:6px;">BUY // OFF-THE-SHELF STACK</div>
+            <h3 class="serif" style="font-size:25px;margin-bottom:14px;">現成成熟工具（直接串接不造輪子）</h3>
+            <div class="saas-ledger-item"><div class="mono c-ink" style="font-size:15px;font-weight:700;">BigSeller ERP</div><div style="font-size:16px;color:var(--muted);line-height:1.5;">1688 商品採集、圖片文字翻譯、多店訂單聚合與一鍵採購代發。</div></div>
+            <div class="saas-ledger-item"><div class="mono c-ink" style="font-size:15px;font-weight:700;">鼎新 A1 雲端</div><div style="font-size:16px;color:var(--muted);line-height:1.5;">轉輕備貨多通路出貨後，產出對接台灣會計準則的進銷存報表。</div></div>
+            <div class="saas-ledger-item"><div class="mono c-ink" style="font-size:15px;font-weight:700;">光貿 / 綠界發票</div><div style="font-size:16px;color:var(--muted);line-height:1.5;">訂單完成自動開立電子發票、退貨自動折讓作廢，月底匯出媒體檔。</div></div>
+            <div class="saas-ledger-item"><div class="mono c-ink" style="font-size:15px;font-weight:700;">知蝦 + Meta 廣告庫</div><div style="font-size:16px;color:var(--muted);line-height:1.5;">看蝦皮 30 天實銷與客單；Meta 廣告庫追蹤連燒 &gt;14 天的轉單爆款。</div></div>
+            <div class="saas-ledger-item"><div class="mono c-ink" style="font-size:15px;font-weight:700;">熱感機 + 正式貨代</div><div style="font-size:16px;color:var(--muted);line-height:1.5;">熱感應出單機與條碼槍，搭配能以獨立商號開立正式報單的報關行。</div></div>
+          </div>
+          <div class="mod-grid">
+            <div class="mod-box" style="border-top:3px solid var(--brass);">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><span class="mono c-brass" style="font-size:22px;font-weight:700;">01</span><span class="tag tag-brass">Python + SQLite</span></div>
+                <h4 class="serif" style="font-size:22px;margin-bottom:10px;" data-editable>2026 動態毛利與報單進銷對帳引擎</h4>
+                <p style="font-size:16px;color:var(--muted);line-height:1.6;">自動匯入蝦皮撥款明細＋海關正式報單，核對匯率、材積運費與抽成，直接產出會計申報檔。</p>
+              </div>
+              <div class="mono c-sage" style="font-size:13.5px;padding-top:10px;border-top:1px solid var(--rule);">ROI：月底對帳從 2 天縮至 10 分鐘</div>
+            </div>
+            <div class="mod-box" style="border-top:3px solid var(--vermilion);">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><span class="mono c-vermilion" style="font-size:22px;font-weight:700;">02</span><span class="tag tag-vermilion">Gemini API + Regex</span></div>
+                <h4 class="serif" style="font-size:22px;margin-bottom:10px;" data-editable>AI 台灣化改寫＋違禁詞紅燈攔截</h4>
+                <p style="font-size:16px;color:var(--muted);line-height:1.6;">自動洗掉「質量、包郵、高清」陸味用語，強制封鎖<strong>藍牙、充電、美白、消炎、兒童玩具</strong>等高危詞。</p>
+              </div>
+              <div class="mono c-vermilion" style="font-size:13.5px;padding-top:10px;border-top:1px solid var(--rule);">ROI：上架前攔截 90% 職業檢舉地雷</div>
+            </div>
+            <div class="mod-box" style="border-top:3px solid var(--sage);">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><span class="mono c-sage" style="font-size:22px;font-weight:700;">03</span><span class="tag tag-sage">Chrome Ext / Playwright</span></div>
+                <h4 class="serif" style="font-size:22px;margin-bottom:10px;" data-editable>賣貨便・露天自動化瀏覽器外掛</h4>
+                <p style="font-size:16px;color:var(--muted);line-height:1.6;">補足國外 ERP 不支援台灣小通路的缺口，批次上架、抓單對帳並自動轉出超商揀貨寄件單。</p>
+              </div>
+              <div class="mono c-brass" style="font-size:13.5px;padding-top:10px;border-top:1px solid var(--rule);">ROI：放大 0% 抽成通路產能，省 80% 點擊</div>
+            </div>
+            <div class="mod-box" style="border-top:3px solid var(--ink);">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><span class="mono c-ink" style="font-size:22px;font-weight:700;">04</span><span class="tag">Python Cron + Discord</span></div>
+                <h4 class="serif" style="font-size:22px;margin-bottom:10px;" data-editable>1688 貨源斷貨漲價＋競品差評 Bot</h4>
+                <p style="font-size:16px;color:var(--muted);line-height:1.6;">每日巡檢熱銷款 1688 庫存與價格異動，同步抓取競品最新 1–3★ 負評，異常即時推播 Discord。</p>
+              </div>
+              <div class="mono c-sage" style="font-size:13.5px;padding-top:10px;border-top:1px solid var(--rule);">ROI：防斷貨取消扣分，持續挖掘改良賣點</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SLIDE 10｜法規地雷雷達 × 會計對齊清單
+           ================================================================== -->
+      <section class="slide" data-slide="10" data-title="法規地雷雷達 × 獨立商號會計對齊清單">
+        <div class="folio-header">
+          <div>
+            <div class="folio-kicker" style="color:var(--vermilion);">10 // COMPLIANCE RADAR &amp; ACCOUNTING ALIGNMENT</div>
+            <h2 class="folio-title" data-editable>法規地雷雷達 × 獨立商號會計 5 項對齊清單</h2>
+          </div>
+          <div class="folio-meta">CLICK LAW MODULE TO INSPECT<br />INTERACTIVE CHECKLIST</div>
+        </div>
+        <div class="s10-layout">
+          <div style="display:flex;flex-direction:column;min-height:0;">
+            <div class="law-selector" id="law-selector">
+              <button type="button" class="law-tab active" data-law="bsmi"><div class="mono c-vermilion" style="font-size:12px;">LAW 01</div><div style="font-size:17px;font-weight:700;margin-top:4px;">BSMI 商檢認證</div></button>
+              <button type="button" class="law-tab" data-law="ncc"><div class="mono c-vermilion" style="font-size:12px;">LAW 02</div><div style="font-size:17px;font-weight:700;margin-top:4px;">NCC 射頻審驗</div></button>
+              <button type="button" class="law-tab" data-law="pif"><div class="mono c-vermilion" style="font-size:12px;">LAW 03 // 2026.7</div><div style="font-size:17px;font-weight:700;margin-top:4px;">化妝品 PIF 新制</div></button>
+              <button type="button" class="law-tab" data-law="med"><div class="mono c-vermilion" style="font-size:12px;">LAW 04</div><div style="font-size:17px;font-weight:700;margin-top:4px;">醫療器材執照</div></button>
+              <button type="button" class="law-tab" data-law="food"><div class="mono c-vermilion" style="font-size:12px;">LAW 05</div><div style="font-size:17px;font-weight:700;margin-top:4px;">食品邊境與檢疫</div></button>
+              <button type="button" class="law-tab" data-law="env"><div class="mono c-vermilion" style="font-size:12px;">LAW 06</div><div style="font-size:17px;font-weight:700;margin-top:4px;">環境用藥管制</div></button>
+            </div>
+            <div class="law-inspector">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;padding-bottom:14px;border-bottom:1px solid var(--rule);">
+                <h3 class="serif" id="li-title" style="font-size:27px;"></h3>
+                <span class="mono c-vermilion" id="li-fine" style="font-size:21px;font-weight:700;"></span>
+              </div>
+              <div>
+                <div class="mono c-brass" style="font-size:13px;letter-spacing:0.12em;margin-bottom:8px;">HIDDEN TRAP ITEMS // 最容易誤踩的隱形地雷</div>
+                <p id="li-traps" style="font-size:17.5px;line-height:1.65;"></p>
+              </div>
+              <div style="border-left:4px solid var(--sage);background:var(--bg);padding:16px 20px;">
+                <div class="mono c-sage" style="font-size:13px;letter-spacing:0.12em;margin-bottom:6px;">SAFE ALTERNATIVE // 輕備貨安全替代做法</div>
+                <p id="li-safe" style="font-size:17px;line-height:1.6;"></p>
+              </div>
+            </div>
+          </div>
+          <div style="border:1px solid var(--rule-strong);background:var(--surface);padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <div><div class="mono c-sage" style="font-size:12.5px;">ACCOUNTING HANDOFF</div><h3 class="serif" style="font-size:24px;margin-top:2px;">獨立商號 × 會計必勾檢核</h3></div>
+                <span class="mono c-brass" id="acct-pct" style="font-size:26px;font-weight:700;">0%</span>
+              </div>
+              <div style="width:100%;height:7px;background:var(--bg);border:1px solid var(--rule);overflow:hidden;">
+                <div id="acct-bar" style="width:0%;height:100%;background:linear-gradient(90deg,var(--brass),var(--sage));transition:width 0.3s ease;"></div>
+              </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:10px;flex:1;justify-content:space-between;" id="acct-list">
+              <div class="acct-item"><div class="acct-box"></div><div style="font-size:16px;line-height:1.48;"><strong>1. 確認商號稅籍狀態</strong><br /><span class="c-muted">核對「查定課徵」或「須開統一發票」，決定含稅定價。</span></div></div>
+              <div class="acct-item"><div class="acct-box"></div><div style="font-size:16px;line-height:1.48;"><strong>2. 建立海外「正式商業報關」流程</strong><br /><span class="c-muted">以商號統編報關取得海關稅費繳納證，補足合法進項。</span></div></div>
+              <div class="acct-item"><div class="acct-box"></div><div style="font-size:16px;line-height:1.48;"><strong>3. 串接光貿／綠界電子發票系統</strong><br /><span class="c-muted">設定訂單完成自動開立、退貨自動折讓作廢。</span></div></div>
+              <div class="acct-item"><div class="acct-box"></div><div style="font-size:16px;line-height:1.48;"><strong>4. 建立品項合規白名單</strong><br /><span class="c-muted">上架 SKU 強制通過「免認證＋無醫療療效詞」雙檢核。</span></div></div>
+              <div class="acct-item"><div class="acct-box"></div><div style="font-size:16px;line-height:1.48;"><strong>5. 對齊月底 401 表與營所稅報表</strong><br /><span class="c-muted">統一進銷存表單與平台撥款手續費發票格式。</span></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           SLIDE 11｜90 天落地路線圖
+           ================================================================== -->
+      <section class="slide" data-slide="11" data-title="90 天最小試錯到輕備貨放量路線圖">
+        <div class="folio-header">
+          <div>
+            <div class="folio-kicker">11 // 90-DAY EXECUTION TIMELINE</div>
+            <h2 class="folio-title" data-editable>90 天最小試錯到輕備貨放量路線圖</h2>
+          </div>
+          <div class="folio-meta">DISCIPLINED SCALING<br />KILL FAST, SCALE WINNERS</div>
+        </div>
+        <div class="timeline-spine">
+          <div class="spine-node"><span style="width:12px;height:12px;background:var(--brass);display:inline-block;"></span><span class="mono c-brass" style="font-size:16px;font-weight:700;">PHASE 01 // DAY 01–14</span></div>
+          <div class="spine-node"><span style="width:12px;height:12px;background:var(--vermilion);display:inline-block;"></span><span class="mono c-vermilion" style="font-size:16px;font-weight:700;">PHASE 02 // DAY 15–45</span></div>
+          <div class="spine-node"><span style="width:12px;height:12px;background:var(--sage);display:inline-block;"></span><span class="mono c-sage" style="font-size:16px;font-weight:700;">PHASE 03 // DAY 46–90</span></div>
+        </div>
+        <div class="timeline-cols">
+          <div class="phase-col" style="border-top:3px solid var(--brass);">
+            <div>
+              <h3 class="serif" style="font-size:29px;margin-bottom:16px;" data-editable>合規與基建</h3>
+              <ul style="list-style:none;display:flex;flex-direction:column;gap:14px;font-size:17px;color:var(--muted);line-height:1.6;">
+                <li><strong class="c-ink">01 —</strong> 對齊會計與報關行，完成 401 進項與電子發票自動化串接。</li>
+                <li><strong class="c-ink">02 —</strong> 建置「AI 台灣化改寫＋違禁詞攔截」與「2026 利潤計算」腳本。</li>
+                <li><strong class="c-ink">03 —</strong> 從第 4 頁 30 款資料庫挑出 <strong class="c-brass">8–10 款藍海品</strong>，向 1688 實力商家拿樣品實測質感。</li>
+              </ul>
+            </div>
+            <div style="border-top:1px solid var(--rule);padding-top:14px;"><div class="mono c-brass" style="font-size:12.5px;margin-bottom:4px;">GATE KPI</div><div style="font-size:16px;">實測樣品無瑕疵＋繁中賣點圖與報關路徑就緒</div></div>
+          </div>
+          <div class="phase-col" style="border-top:3px solid var(--vermilion);">
+            <div>
+              <h3 class="serif" style="font-size:29px;margin-bottom:16px;" data-editable>零備貨／極輕量測款</h3>
+              <ul style="list-style:none;display:flex;flex-direction:column;gap:14px;font-size:17px;color:var(--muted);line-height:1.6;">
+                <li><strong class="c-ink">01 —</strong> 蝦皮（主打 $1,090 套組）＋賣貨便（Threads／社團導流）＋露天同步測款。</li>
+                <li><strong class="c-ink">02 —</strong> 用競品差評賣點首圖測試自然點擊率與聊聊詢問密度。</li>
+                <li><strong class="c-vermilion">03 — 淘汰紅線：</strong>上架 <strong class="c-vermilion">14 天內零點擊或轉換低於 1.5%</strong> 直接下架。</li>
+              </ul>
+            </div>
+            <div style="border-top:1px solid var(--rule);padding-top:14px;"><div class="mono c-vermilion" style="font-size:12.5px;margin-bottom:4px;">KILL OR KEEP</div><div style="font-size:16px;">篩出 2–3 款自然出單穩定、無客訴冠軍品</div></div>
+          </div>
+          <div class="phase-col" style="border-top:3px solid var(--sage);">
+            <div>
+              <h3 class="serif" style="font-size:29px;margin-bottom:16px;" data-editable>正式報關輕備貨放大</h3>
+              <ul style="list-style:none;display:flex;flex-direction:column;gap:14px;font-size:17px;color:var(--muted);line-height:1.6;">
+                <li><strong class="c-ink">01 —</strong> 凡單品<strong class="c-sage">週銷穩達 5–10 單</strong>，立刻正式報關壓 <strong class="c-ink">30–50 件台灣現貨</strong>。</li>
+                <li><strong class="c-ink">02 —</strong> 切換現貨立省蝦皮 2–3% 預購費，吃進 24H 快速出貨流量。</li>
+                <li><strong class="c-ink">03 —</strong> 同步上架 <strong class="c-brass">momo mo店+</strong> 與 <strong class="c-brass">酷澎商城</strong>，並導回私域回購。</li>
+              </ul>
+            </div>
+            <div style="border-top:1px solid var(--rule);padding-top:14px;"><div class="mono c-sage" style="font-size:12.5px;margin-bottom:4px;">SCALE TARGET</div><div style="font-size:16px;">正式報關合規進項＋多通路高周轉現金流</div></div>
+          </div>
+        </div>
+        <div style="border:1px solid var(--rule-strong);background:var(--surface-2);padding:16px 26px;display:flex;align-items:center;justify-content:space-between;">
+          <div style="font-size:16.5px;"><span class="mono c-brass">READY // </span>按 <span class="mono c-vermilion">E</span> 鍵可直接修改簡報文字，按 <span class="mono c-brass">Ctrl+S</span> 下載儲存專屬版本。</div>
+          <div style="display:flex;gap:12px;">
+            <button type="button" class="btn-editorial-ghost" style="padding:10px 20px;font-size:15px;" onclick="goToSlide(4)">重看 30 款藍海 SKU</button>
+            <button type="button" class="btn-editorial-primary" style="padding:10px 22px;font-size:15px;" onclick="goToSlide(8)">前往毛利與 ROAS 精算 →</button>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /.stage -->
+  </div><!-- /.viewport -->
+
+  <!-- 極簡懸浮控制列 -->
+  <nav class="hud" aria-label="簡報控制列">
+    <button type="button" class="hud-btn" id="hud-toc" title="開啟目錄 (G)">INDEX [G]</button>
+    <div class="hud-sep"></div>
+    <button type="button" class="hud-btn" id="hud-prev" title="上一頁 (←)">← PREV</button>
+    <div class="hud-counter"><strong id="hud-cur">04</strong> / 11</div>
+    <button type="button" class="hud-btn" id="hud-next" title="下一頁 (→ / Space)">NEXT →</button>
+    <div class="hud-sep hud-hide"></div>
+    <button type="button" class="hud-btn hud-hide" id="hud-edit" title="即時編輯模式 (E)">EDIT [E]</button>
+    <button type="button" class="hud-btn hud-hide" id="hud-save" title="下載修改後 HTML (Ctrl+S)" style="display:none;">SAVE [Ctrl+S]</button>
+    <button type="button" class="hud-btn hud-hide" id="hud-fs" title="全螢幕切換 (F)">FULL [F]</button>
+  </nav>
+
+  <!-- 目錄抽屜 -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="章節目錄">
+    <div style="padding:20px;border-bottom:1px solid var(--rule-strong);display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div class="mono c-brass" style="font-size:12px;letter-spacing:0.15em;">DOSSIER 2026-TW</div>
+        <div class="serif" style="font-size:20px;margin-top:4px;">章節索引目錄</div>
+      </div>
+      <button type="button" class="hud-btn" id="drawer-close">ESC ✕</button>
+    </div>
+    <div class="scroll-pane" id="drawer-list" style="flex:1;"></div>
+  </aside>
+
+  <!-- 全螢幕商品參考大圖燈箱 Modal -->
+  <div class="lightbox-modal" id="img-lightbox" role="dialog" aria-modal="true" aria-label="商品參考大圖檢視">
+    <div class="lightbox-card">
+      <div class="lightbox-head">
+        <div style="min-width:0;">
+          <div class="mono c-vermilion" id="lb-id" style="font-size:13.5px;font-weight:700;letter-spacing:0.1em;"></div>
+          <div class="serif" id="lb-title" style="font-size:23px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+        </div>
+        <button type="button" class="hud-btn" id="lb-close" style="border-color:var(--rule-strong);padding:8px 14px;font-size:13.5px;">ESC 關閉 ✕</button>
+      </div>
+      <div class="lightbox-body">
+        <img id="lb-img" src="" alt="商品高解析參考圖" referrerpolicy="no-referrer" />
+      </div>
+      <div class="lightbox-foot">
+        <div class="mono c-muted" id="lb-kw" style="font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
+        <a id="lb-1688" class="btn-brass-1688" href="#" target="_blank" rel="noopener noreferrer" style="flex-shrink:0;">前往 1688 商品頁搜尋 ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 通知 -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         01. GUARANTEED NON-ZERO 1920x1080 STAGE SCALING
+         ====================================================================== */
+      const viewport = document.getElementById('viewport');
+      const stage = document.getElementById('stage');
+
+      function scaleStage() {
+        try {
+          const vw = Math.max(window.innerWidth || 0, document.documentElement.clientWidth || 0, 320);
+          const vh = Math.max(window.innerHeight || 0, document.documentElement.clientHeight || 0, 240);
+          const scale = Math.min(vw / 1920, vh / 1080);
+          stage.style.transform = 'scale(' + scale + ')';
+        } catch (e) { console.error(e); }
+      }
+      scaleStage();
+      window.addEventListener('resize', scaleStage);
+      window.addEventListener('load', scaleStage);
+      setTimeout(scaleStage, 120);
+      try {
+        if (typeof ResizeObserver !== 'undefined') new ResizeObserver(scaleStage).observe(viewport);
+      } catch (e) { console.error(e); }
+
+      /* ======================================================================
+         02. TOAST & RELIABLE CLIPBOARD HELPER
+         ====================================================================== */
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2600);
+      }
+
+      function copyToClipboard(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          return true;
+        } catch (e) { return false; }
+      }
+
+      const FALLBACK_PLACEHOLDER = 'https://placehold.co/400x400/1E1C19/D9B372?text=SKU+PHOTO';
+      function attachImgFallback(imgEl, primary, thumb) {
+        imgEl.dataset.step = '0';
+        imgEl.onerror = function () {
+          if (this.dataset.step === '0' && thumb && this.src !== thumb) {
+            this.dataset.step = '1';
+            this.src = thumb;
+          } else if (this.dataset.step !== '2') {
+            this.dataset.step = '2';
+            this.src = FALLBACK_PLACEHOLDER;
+          }
+        };
+        imgEl.src = primary;
+      }
+
+      /* ======================================================================
+         03. SLIDE NAVIGATION, DIRECTORY, EDIT MODE & CTRL+S
+         ====================================================================== */
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const totalSlides = slides.length;
+      let currentSlide = 4; // Initial slide = Slide 4
+      let editMode = false;
+
+      const hudCur = document.getElementById('hud-cur');
+      const hudPrev = document.getElementById('hud-prev');
+      const hudNext = document.getElementById('hud-next');
+      const hudToc = document.getElementById('hud-toc');
+      const hudEdit = document.getElementById('hud-edit');
+      const hudSave = document.getElementById('hud-save');
+      const hudFs = document.getElementById('hud-fs');
+      const drawer = document.getElementById('drawer');
+      const drawerBackdrop = document.getElementById('drawer-backdrop');
+      const drawerClose = document.getElementById('drawer-close');
+      const drawerList = document.getElementById('drawer-list');
+      const lightboxModal = document.getElementById('img-lightbox');
+
+      function buildDrawer() {
+        drawerList.innerHTML = '';
+        slides.forEach(function (s, i) {
+          const n = i + 1;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'drawer-item' + (n === currentSlide ? ' active' : '');
+          btn.dataset.target = n;
+          btn.innerHTML = '<span class="mono c-brass">' + String(n).padStart(2, '0') + '</span><span>' + s.dataset.title + '</span>';
+          btn.addEventListener('click', function () { goToSlide(n); closeDrawer(); });
+          drawerList.appendChild(btn);
+        });
+      }
+
+      window.goToSlide = function (n) {
+        if (n < 1 || n > totalSlides) return;
+        currentSlide = n;
+        slides.forEach(function (s, idx) { s.classList.toggle('active', idx + 1 === currentSlide); });
+        hudCur.textContent = String(currentSlide).padStart(2, '0');
+        hudPrev.disabled = currentSlide === 1;
+        hudNext.disabled = currentSlide === totalSlides;
+        document.querySelectorAll('.drawer-item').forEach(function (item) {
+          item.classList.toggle('active', Number(item.dataset.target) === currentSlide);
+        });
+      };
+
+      function openDrawer() { drawer.classList.add('open'); drawerBackdrop.classList.add('open'); }
+      function closeDrawer() { drawer.classList.remove('open'); drawerBackdrop.classList.remove('open'); }
+
+      function toggleEditMode(force) {
+        editMode = typeof force === 'boolean' ? force : !editMode;
+        document.body.classList.toggle('edit-mode', editMode);
+        hudEdit.classList.toggle('is-active', editMode);
+        hudEdit.textContent = editMode ? 'EDITING [E]' : 'EDIT [E]';
+        hudSave.style.display = editMode ? 'inline-flex' : 'none';
+        document.querySelectorAll('[data-editable]').forEach(function (el) { el.contentEditable = editMode ? 'true' : 'false'; });
+        showToast(editMode ? '編輯模式已開啟：點擊虛線文字即可修改，Ctrl+S 下載儲存' : '編輯模式已關閉');
+      }
+
+      function saveEditedHTML() {
+        try {
+          const wasEdit = editMode;
+          if (wasEdit) {
+            document.body.classList.remove('edit-mode');
+            document.querySelectorAll('[data-editable]').forEach(function (el) { el.removeAttribute('contenteditable'); });
+          }
+          const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+          const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'taiwan_ecommerce_playbook_2026_edited.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          if (wasEdit) {
+            document.body.classList.add('edit-mode');
+            document.querySelectorAll('[data-editable]').forEach(function (el) { el.contentEditable = 'true'; });
+          }
+          showToast('已匯出並下載修改版 HTML 簡報');
+        } catch (e) { showToast('匯出失敗，請檢查瀏覽器權限'); }
+      }
+
+      async function toggleFullscreen() {
+        try {
+          if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+          else await document.exitFullscreen();
+        } catch (e) { showToast('目前預覽框限制全螢幕 API，可直接放大視窗檢視'); }
+      }
+
+      hudPrev.addEventListener('click', function () { goToSlide(currentSlide - 1); });
+      hudNext.addEventListener('click', function () { goToSlide(currentSlide + 1); });
+      hudToc.addEventListener('click', function () { drawer.classList.contains('open') ? closeDrawer() : openDrawer(); });
+      drawerClose.addEventListener('click', closeDrawer);
+      drawerBackdrop.addEventListener('click', closeDrawer);
+      hudEdit.addEventListener('click', function () { toggleEditMode(); });
+      hudSave.addEventListener('click', saveEditedHTML);
+      hudFs.addEventListener('click', toggleFullscreen);
+      document.addEventListener('fullscreenchange', function () {
+        hudFs.textContent = document.fullscreenElement ? 'EXIT [F]' : 'FULL [F]';
+        scaleStage();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveEditedHTML(); return; }
+        if (e.key === 'Escape') {
+          if (lightboxModal.classList.contains('open')) { closeLightbox(); return; }
+          closeDrawer();
+          if (editMode) toggleEditMode(false);
+          return;
+        }
+        const active = document.activeElement;
+        const tag = active ? active.tagName.toUpperCase() : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (active && active.isContentEditable)) return;
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); goToSlide(currentSlide + 1); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); goToSlide(currentSlide - 1); }
+        else if (e.key.toLowerCase() === 'g') { e.preventDefault(); drawer.classList.contains('open') ? closeDrawer() : openDrawer(); }
+        else if (e.key.toLowerCase() === 'e') { e.preventDefault(); toggleEditMode(); }
+        else if (e.key.toLowerCase() === 'f') { e.preventDefault(); toggleFullscreen(); }
+      });
+
+      /* ======================================================================
+         04. SLIDE 03 — 6 PLATFORMS INSPECTOR
+         ====================================================================== */
+      const PLATFORMS = [
+        { num: '01', name: '蝦皮購物', tag: '測款主戰場', rate: '13.5%–20.5%', code: 'CHANNEL 01 // MASS SEARCH & TESTING ENGINE', feeDetail: '免運 6%(或$60) + 金流 2.5% + 分類 5–9% + 預購 0–3%', bars: [{ w: 30, c: '#D9B372' }, { w: 12, c: '#9E9689' }, { w: 40, c: '#F2ECE2' }, { w: 18, c: '#FF4D28' }], persona: '全台最大自然搜尋流量池，極重視評價曬圖、免運券與即時聊聊速度。', stock: '可先不備貨測款，但 2026/12/11 起備貨 2 天收 2%、3 天+ 收 3%，爆款務必轉現貨。', biz: '免商號即可開，但獨立商號可開電子發票接企業報帳單。', niches: ['免打孔租屋痛點品（冷軋鋼理線架、門縫隔音條、縫隙推車）', '客單 NT$550–1,380 改良規格桌搭／咖啡改裝配件', '老舊／冷門掃地機副廠耗材大禮包（高回購）', '磁吸盲盒展示盒與網拍莫蘭迪小量包材'], pitfall: '嚴禁碰售價低於 NT$390 的低價雜貨，2026 抽成與包材會倒賠；圖片文案須濾掉陸味簡體與 BSMI/NCC 禁詞。' },
+        { num: '02', name: 'momo mo店+', tag: '高客單商號紅利', rate: '9%–14%', code: 'CHANNEL 02 // REGISTERED BUSINESS ARENA', feeDetail: '分類成交 7–12% + 金流 2%', bars: [{ w: 78, c: '#D9B372' }, { w: 22, c: '#9E9689' }], persona: '30–55 歲高消費力家庭與上班族，信賴平台背書、極少無謂議價。', stock: '不適合超長預購；強烈建議把蝦皮測出的潛力款轉「輕備貨現貨」再上架收割。', biz: '強制需獨立商號／公司統編（你的核心起手紅利）。', niches: ['租屋半訂製上下拉全遮光蜂巢簾（高客單破千）', '純鈦雙層露營杯、IGT 戰術黑化鋁桌板、黑胡桃咖啡座', '12cm 冰箱隙縫碳鋼推車、鋁合金螢幕增高架', '貓咪無繩吸盤吊床與老犬緩坡階梯'], pitfall: '消費者對到貨時效與外箱完整度要求嚴格，無保護廉價包裝會引發高退貨。' },
+        { num: '03', name: '酷澎 Coupang', tag: '流量暴衝現貨場', rate: '7.5%–14.5%', code: 'CHANNEL 03 // VELOCITY MARKETPLACE', feeDetail: '一般 7.5% / 免運專案 14.5%', bars: [{ w: 50, c: '#D9B372' }, { w: 36, c: '#F2ECE2' }, { w: 14, c: '#9E9689' }], persona: '追求極速到貨與直覺下單都會買家，幾乎不聊聊溝通。', stock: '不適合長預購！專打輕備貨本地 24H 現貨。', biz: '接受具備合法營業登記之獨立商號入駐。', niches: ['高頻回購掃地機副廠耗材大禮包', '規格清楚免客服教學的收納推車、桌下理線架', '磁吸壓克力公仔展示盒、瓦斯罐 EVA 防撞包'], pitfall: '演算法對出貨時效極敏感，切勿上架需複雜客製或反覆聊聊確認尺寸的商品。' },
+        { num: '04', name: '賣貨便 / 好賣+', tag: '0% 抽成社群私域', rate: '0%', code: 'CHANNEL 04 // ZERO-COMMISSION PRIVATE TRAFFIC', feeDetail: '成交 0% ・ 取貨付款金流 0% ・ 運費 $38', bars: [{ w: 100, c: '#7BC47F' }], persona: '從 Threads、IG Reels、FB 興趣社團導流而來的精準圈層買家，願等預購。', stock: '全台最適合「不備貨接單預購」通路，零抽成零預購費。', biz: '免門檻，但商號仍須依法開立電子發票並申報。', niches: ['CNC 鋁鍵盤手托與潤軸組（Threads 桌搭圈）', 'PSA 鑑定卡鋁箱、PTCG 皮革卡盒（卡牌社團）', '58mm 磁吸接粉環、IGT 黑化桌板、市集快拆木架'], pitfall: '無自然搜尋流量！且 2026/8/1 起買家未取去程運費賣家吸收，高單價須設取貨率門檻。' },
+        { num: '05', name: '露天 / Yahoo', tag: '長尾型號養老礦', rate: '4%–6%', code: 'CHANNEL 05 // LONG-TAIL MODEL SEARCH MINE', feeDetail: '成交 2–4% + 金流約 2%（廣告極低）', bars: [{ w: 65, c: '#D9B372' }, { w: 35, c: '#9E9689' }], persona: '35–60 歲男性實用派、汽機車主、模型與五金玩家，搜精準型號。', stock: '極適合不備貨多 SKU 鋪貨，買家願等 7–14 天且退貨率極低。', biz: '免門檻，可搭獨立商號開立電子發票報帳。', niches: ['RAV4 / CC / Model Y 專車植絨中控儲物盒', '公路車 CNC 一體把碼表延長座', '舊機型掃地機耗材、鋼彈無塵打磨防塵箱'], pitfall: '介面老舊無大促爆發力，須靠自研 RPA 外掛批次鋪量賺長尾高毛利。' },
+        { num: '06', name: '獨立官網', tag: '破十萬省抽成', rate: '月費 + 2%', code: 'CHANNEL 06 // BRAND EQUITY & RETARGETING', feeDetail: 'WACA / Shopline 月費 + 金流約 2–2.8%', bars: [{ w: 28, c: '#7BC47F' }, { w: 72, c: '#1E1C19' }], persona: '隨貨小卡導入的忠實老客與 B2B 重複補貨採購商。', stock: '建議月營收穩破 NT$10 萬且有穩定輕備貨現貨後再正式啟動。', biz: '獨立商號可申請完整信用卡分期、LINE Pay 與自動開票。', niches: ['B2B 莫蘭迪破壞袋＋飛機盒定期回購', '市集攤主展示架＋胡桃木立牌加購套組', '外部平台老客導入之免抽成耗材定期購'], pitfall: '切忌第 1 天未驗證選品就花大錢簽年約官網！先測出爆款再用官網收割利潤。' }
+      ];
+
+      function renderPlatforms() {
+        const rail = document.getElementById('platform-rail');
+        rail.innerHTML = '';
+        PLATFORMS.forEach(function (p, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'rail-btn' + (idx === 0 ? ' active' : '');
+          btn.innerHTML = '<span class="mono c-brass" style="font-size:15px;font-weight:700;">' + p.num + '</span><div><div class="serif" style="font-size:22px;line-height:1.2;">' + p.name + '</div><div style="font-size:13.5px;color:var(--muted);margin-top:3px;">' + p.tag + '</div></div><span class="mono" style="font-size:14px;color:var(--ink);">' + p.rate + '</span>';
+          btn.addEventListener('click', function () { selectPlatform(idx); });
+          rail.appendChild(btn);
+        });
+        selectPlatform(0);
+      }
+
+      function selectPlatform(idx) {
+        const p = PLATFORMS[idx];
+        document.querySelectorAll('.rail-btn').forEach(function (b, i) { b.classList.toggle('active', i === idx); });
+        document.getElementById('p-code').textContent = p.code;
+        document.getElementById('p-name').textContent = p.name;
+        document.getElementById('p-rate').textContent = p.rate;
+        document.getElementById('p-fee-detail').textContent = p.feeDetail;
+        document.getElementById('p-persona').textContent = p.persona;
+        document.getElementById('p-stock').textContent = p.stock;
+        document.getElementById('p-biz').textContent = p.biz;
+        document.getElementById('p-pitfall').textContent = p.pitfall;
+        document.getElementById('p-fee-bar').innerHTML = p.bars.map(function (b) { return '<div style="width:' + b.w + '%;background:' + b.c + ';height:100%;"></div>'; }).join('');
+        document.getElementById('p-niches').innerHTML = p.niches.map(function (n, i) { return '<li style="display:flex;gap:10px;"><span class="mono c-sage">0' + (i + 1) + '</span><span>' + n + '</span></li>'; }).join('');
+      }
+
+      /* ======================================================================
+         05. SLIDE 04 — EXACT 30 VERIFIED BLUE-OCEAN SKUS DATABASE
+         ====================================================================== */
+      const SKUS = [
+        { id: 'DSK-01', cat: 'DSK', catLabel: '桌搭/鍵盤', name: 'CNC 陽極氧化鋁合金機械鍵盤手托（65%/75%）', spec: '6063 航空鋁材一體 CNC 切削＋180 目細噴砂陽極氧化，底部四點防滑矽膠墊，極致冰涼建築線條。', rmb: 48, weight: 0.65, landed: 285, price: 1080, marginPct: 58, q1688: '铝合金机械键盘手托 CNC 阳极氧化', img: 'https://attackshark.co.uk/cdn/shop/files/1_7280a17d-73b6-4a5e-a33b-a4c5978dd6d6.png?v=1719218037&width=2048', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvzG4Epjq07ulZn48bMP4wZ3xAMrbUNGQ_dayYls1bKZWT3FazMa-yDj2U&s=10', pain: '木頭手托在台灣潮濕氣候極易發霉變形，壓克力手托用兩週就滿是刮痕與指紋油污。', keywords: ['75配列手托', '鋁合金鍵盤手托', '客製化鍵盤桌搭'], route: '測款：賣貨便 (Threads) + 蝦皮 → 放量：momo mo店+', compliance: '純金屬 CNC 結構件，免 BSMI/NCC；文案避用醫療護腕詞。' },
+        { id: 'DSK-02', cat: 'DSK', catLabel: '桌搭/鍵盤', name: '客製化機械鍵盤潤軸工作站全套（32孔壓克力板＋開軸器）', spec: '5mm 加厚高透壓克力 32 孔潤軸板、CNC 鋁合金二合一開軸器、不鏽鋼拔軸拔鍵器與精細潤軸筆全套。', rmb: 26, weight: 0.45, landed: 165, price: 590, marginPct: 56, q1688: '机械键盘润轴板 开轴器 拔轴器 套装', img: 'https://files.pccasegear.com/UserFiles/GLO-ACC-LUBE-STAT-ftr1b.jpg', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkfq8uPQUVEHjKDO75NMOZd6znzMlhdV_mlbopgny06MKTRn6YxpOivGi_&s=10', pain: '蝦皮廉價塑膠開軸器容易壓斷昂貴軸體針腳，新手散裝湊配件運費比東西還貴。', keywords: ['機械鍵盤潤軸工具', '客製化開軸器組', '鍵盤改裝配件'], route: '測款：蝦皮 + 賣貨便 → 放量：蝦皮現貨', compliance: '純手動工具組（不含油品電氣），100% 免認證。' },
+        { id: 'DSK-03', cat: 'DSK', catLabel: '桌搭/鍵盤', name: '免打孔夾桌式 1.5mm 冷軋鋼深槽桌下理線架', spec: '1.5mm 加厚冷軋鋼霧黑粉體烤漆、承重 10kg 不垂頭，桌夾雙面加貼 3mm 矽膠墊防刮實木升降桌。', rmb: 34, weight: 1.35, landed: 245, price: 790, marginPct: 53, q1688: '免打孔夹桌式 桌下理线架 加厚碳钢', img: 'https://image.made-in-china.com/2f0j00ArmekqaIHQzp/Under-Desk-Cable-Management-Tray-Black-Clamp-On-Steel-No-Drill-Adjustable-Cable-Organizer-Box-Hider-Holder-for-Standing-Desk.jpg', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTILrNrmRzs8EloEHhiorPffy9Y6hOaj7bJ_4EVgGrPavBAclsmkZ8OH0g&s=10', pain: '薄鐵網放一顆大延長線就彎折垂頭，鐵夾沒矽膠墊直接刮花萬元實木升降桌。', keywords: ['免打孔桌下理線架', '升降桌藏線槽', '書桌電線收納'], route: '測款：蝦皮 → 放量：momo mo店+ + 酷澎', compliance: '純五金結構件（不含插座），完全免 BSMI 商檢。' },
+        { id: 'DSK-04', cat: 'DSK', catLabel: '桌搭/鍵盤', name: '極簡陽極鋁合金雙層加長螢幕增高架（可藏全尺寸鍵盤）', spec: '3mm 加厚航太鋁合金一體折彎成形、承重 20kg 零下垂，寬腳距可完整收納 80%/100% 機械鍵盤。', rmb: 62, weight: 1.85, landed: 415, price: 1380, marginPct: 56, q1688: '铝合金显示器增高架 极简 双层 桌面收纳', img: 'https://www.progressivedesk.ca/cdn/shop/products/DA-09-L-Silver_1.jpg?v=1697818741&width=1946', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQk_t8tcoNUjgqPE_LIff2r7T4dYMbSenfbMqmrNOxDrKtbuK7XmowF64fN&s=10', pain: '廉價密度板增高架遇潮濕膨脹彎曲，且腳座跨距太窄塞不進 80%/100% 機械鍵盤。', keywords: ['鋁合金螢幕增高架', '極簡桌搭底座', '雙層鍵盤收納架'], route: '測款：蝦皮 + 賣貨便 → 放量：momo mo店+', compliance: '純金屬桌面增高架，100% 免認證；破千享蝦皮方案二 $60。' },
+
+        { id: 'HOM-01', cat: 'HOM', catLabel: '租屋/收納', name: '租屋免打孔「上下雙向拉」加厚全遮光蜂巢簾', spec: '鋁合金免打孔頂壓軌道＋加厚鋁箔六角蜂巢隔熱布，支援上下雙向推拉無拉繩設計。', rmb: 55, weight: 0.90, landed: 335, price: 1180, marginPct: 56, q1688: '免打孔 蜂巢帘 日夜帘 全遮光 推拉窗帘', img: 'https://www.keegoblinds.com/cdn/shop/files/keego-upgraded-no-drill-honeycomb-cellular-blinds_11_b700a9e3-739f-41fd-a2c4-8700a6b8d808.jpg?v=1724046341&width=1600', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbvNw4W7jgLLZVx3imMDsizk6Mhlou3XvCf4DFY6dj_h_z3gYHAQSHjeQ&s=10', pain: '伸縮桿半夜整支掉落，拉繩款易卡死，普通捲簾兩側漏光睡不著。', keywords: ['租屋免打孔窗簾', '全遮光蜂巢簾', '伸縮隔熱窗簾'], route: '測款：賣貨便 + 蝦皮 → 放量：momo mo店+', compliance: '免認證紡織軟裝；文案強調遮光隔熱物理特性。' },
+        { id: 'HOM-02', cat: 'HOM', catLabel: '租屋/收納', name: '12cm 極窄冰箱旁碳鋼磁吸＋煞車輪隙縫推車', spec: '全碳鋼加厚噴塑骨架＋萬向靜音煞車輪，每層加高 6cm 防掉落圍欄，穩固承重瓶罐洗衣精。', rmb: 45, weight: 2.40, landed: 355, price: 1090, marginPct: 52, q1688: '12cm夹缝置物架 碳钢 厨房冰箱窄缝推车', img: 'https://mobileimages.lowes.com/productimages/514ff220-807f-479e-9f14-32bc9f57bff4/78980016.jpeg', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSLSNd1LZs-1_g7dTrh5mi95TAZo5423OtkOW_LCfIRexloh6Gr3vQ2Ga2Q&s=10', pain: '百元塑膠車放滿醬油整個歪斜崩塌，硬塑膠輪卡死還會刮壞木地板。', keywords: ['12cm隙縫收納車', '廚房冰箱夾縫架', '窄縫碳鋼推車'], route: '測款：蝦皮 → 放量：酷澎 + momo mo店+', compliance: '金屬居家五金家具，免商檢認證；外箱加厚護角防撞。' },
+        { id: 'HOM-03', cat: 'HOM', catLabel: '租屋/收納', name: '高密度 EPDM 門縫隔音密封條＋門底擋風掃刷套組', spec: 'EPDM 高回彈橡膠防撞條搭「不殘膠可移除」壓克力背膠，加門底雙層矽膠掃刷阻隔走廊噪音與煙味。', rmb: 19, weight: 0.50, landed: 130, price: 490, marginPct: 57, q1688: '门缝隔音密封条 EPDM 门底挡风条 不残胶', img: 'https://arrowzoom.com/cdn/shop/files/Weatherstrip_Seal_Main_-_Door_-_v2.png?v=1791520193', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBYbnGn7T_5qpXzndrkUwLtJuI7ENXDhHnf71N_J9riXm51dbc2HyWLbM&s=10', pain: '廉價泡棉兩個月就扁塌失效，劣質背膠退租撕下連房東門漆整塊剝落被扣押金。', keywords: ['租屋套房門縫隔音', '大門隔音氣密條', '防走廊噪音神器'], route: '測款：蝦皮 → 放量：酷澎 + 蝦皮現貨', compliance: '一般建築五金耗材，免認證；建議 2 門組拉高至 $790+。' },
+        { id: 'HOM-04', cat: 'HOM', catLabel: '租屋/收納', name: '夾桌式加厚碳鋼洞洞板桌上收納隔板（免鑽牆附掛鉤）', spec: '加厚霧黑粉體烤漆冷軋鋼洞洞板、免鑽孔旋鈕矽膠桌夾，支援磁吸與多種耳機手把掛鉤配件。', rmb: 46, weight: 2.10, landed: 350, price: 1050, marginPct: 53, q1688: '桌面夹桌式 洞洞板 碳钢 置物架 免打孔', img: 'https://image.made-in-china.com/2f0j00ntMvzbAhnqgG/DET06-02-Metal-Desk-Extension-Clamp-On-Organizer-Shelf-with-Pegboard-Holder-Storage-Mount-Gaming-Desktop-Organizer-Peg-Board.webp', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQl8BKkglpJ-TFm3r-QF0crmW8NSk3UmzCgAfg7uRRaHPO39zkjkDH4z-hH&s=10', pain: '租屋不能釘牆、貼無痕膠貼一週就整片洞洞板掉下來砸壞螢幕與鍵盤。', keywords: ['免打孔桌面洞洞板', '夾桌式收納隔板', '電競桌洞洞板'], route: '測款：蝦皮 + 賣貨便 → 放量：momo mo店+ + 酷澎', compliance: '純冷軋鋼桌面五金架，100% 免認證。' },
+
+        { id: 'PRT-01', cat: 'PRT', catLabel: '專車/耗材', name: '非主流/舊機型掃地機副廠耗材 12 件組（石頭/追覓/科沃斯）', spec: '高密合度 HEPA 濾網 ×4、防纏繞橡膠主刷 ×1、加厚邊刷 ×4、三層鎖塵集塵袋 ×3，精準對接舊機型。', rmb: 22, weight: 0.55, landed: 145, price: 580, marginPct: 59, q1688: '扫地机器人配件 滤网 边刷 尘袋 适用石头追觅科沃斯', img: 'https://cdn.shopify.com/s/files/1/0895/4255/8000/files/T291VARO_TD01_V1.jpg?v=1775196333', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiCYKIAfksR0E9dULDhkeZqXHiwFkwmaRBc0z-Og0Yo_jXiqFi-N7B1n_r&s=10', pain: '原廠耗材一套破兩千且舊機型斷貨，過便宜副廠濾網公差大裝不緊漏灰。', keywords: ['追覓L10s耗材', '科沃斯副廠濾網', '石頭掃地機集塵袋'], route: '測款：露天 + 蝦皮 → 放量：蝦皮 + 酷澎', compliance: '非電氣耗材免 BSMI；標題標明「適用/副廠」，勿用原廠商標。' },
+        { id: 'PRT-02', cat: 'PRT', catLabel: '專車/耗材', name: '熱門 SUV/油電車專車植絨矽膠中控分隔儲物盒（RAV4/CC/Model Y）', spec: '原車 3D 雷射掃描開模精準貼合、內部短毛植絨＋可拆矽膠防滑墊，徹底消除行車零錢鑰匙異音。', rmb: 28, weight: 0.60, landed: 175, price: 680, marginPct: 58, q1688: '专车专用 中控储物盒 植绒 扶手箱 Model Y RAV4', img: 'https://www.abstractocean.com/cdn/shop/files/armrestisolated.png?v=1709250310', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROn-sbqmdHX8fHrgaoTTT5zhDhMHfgaRlFeO0MP6n6jtD6hxx0dn039OvI&s=10', pain: '光面 ABS 盒行車時鑰匙零錢瘋狂撞擊產生異音，公模不合邊緣晃動。', keywords: ['Corolla Cross中控收納', 'Model Y植絨儲物盒', 'RAV4扶手箱分隔'], route: '測款：露天 + 蝦皮 → 放量：momo mo店+ + 露天', compliance: '純車內塑膠/矽膠內裝件，免車安商檢；嚴禁印車廠 Logo。' },
+        { id: 'PRT-03', cat: 'PRT', catLabel: '專車/耗材', name: '公路車 7075 CNC 鋁合金一體把碼表延長座（含 GoPro 下掛）', spec: '7075 高強度 CNC 鋁合金陽極黑、附 Garmin/Bryton/Wahoo 三用卡盤與不鏽鋼防鏽螺絲。', rmb: 24, weight: 0.15, landed: 130, price: 550, marginPct: 60, q1688: '公路车一体把 CNC铝合金码表架 佳明 GoPro', img: 'https://rockbrosbike.us/cdn/shop/files/ROCKBROS_Bike_Aluminum_Computer_Mount_compatible_with_Garmin_Wahoo_Bryton_and_GoPro_-_ROCKBROS_9.webp?v=1760067374&width=1601', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcScpeq8V2azOBhGcKB2HG2kfYsG6crzAp5fpzY8g7g3IRYmdpdgcr4c3W5n&s=10', pain: '塑膠碼表座震動久了直接斷裂，導致上萬元碼表在高速下坡噴飛報銷。', keywords: ['公路車CNC碼表座', 'Garmin鋁合金延伸座', '單車一體把碼表架'], route: '測款：露天 + 賣貨便 (車友社團) → 放量：蝦皮現貨', compliance: '純機械鋁合金轉接座，重量極輕空運極省，100% 免認證。' },
+        { id: 'PRT-04', cat: 'PRT', catLabel: '專車/耗材', name: '汽車後車廂戰術折疊收納箱（附木紋頂蓋＋隔板＋防滑底）', spec: '加厚無異味全新 PP 材質、四向側開快取門，附防潮木紋硬頂蓋可兼當戶外小桌，5 秒扁平折疊。', rmb: 54, weight: 2.30, landed: 400, price: 1250, marginPct: 54, q1688: '汽车后备箱折叠收纳箱 户外露营 木盖 大容量', img: 'https://www.novsight.com/cdn/shop/files/storage_box_image1-1.jpg?v=1777063469&width=2048', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9XtYh2iwn1OZr9R8AkkxzhzBTuQZrYlDIDRRM-n-CYYMWYB9g_FOaHvdg&s=10', pain: '廉價牛津布軟箱急煞就整箱翻倒，買菜和露營裝備在後車廂滾得一團亂。', keywords: ['後車廂折疊收納箱', '木蓋露營收納箱', '車用整理箱'], route: '測款：露天 + 蝦皮 → 放量：momo mo店+ + 酷澎', compliance: 'PP 塑膠＋加工木蓋收納箱，免任何商檢與認證。' },
+
+        { id: 'CMP-01', cat: 'CMP', catLabel: '露營黑化', name: 'IGT 戰術黑化 2mm 陽極鋁合金一單位鏤空桌板（防指紋磨砂）', spec: '2.0mm 陽極氧化霧黑鋁板，雷射精準戰術鏤空槽（可掛雪拉碗與燈架），R 角倒角防割手、輕量不生鏽。', rmb: 38, weight: 0.70, landed: 235, price: 890, marginPct: 58, q1688: 'IGT桌板 一单位 黑化 铝合金 镂空 户外露营', img: 'https://contents.mediadecathlon.com/m21924041/k$fd3c66e8aaeead63f3b118c344bb2395/igt-3-unit-camping-table-portable-folding-aluminum-alloy-bbq-table-black-nne-living-d9b4b257-0401-4479-baf2-0cfa7895e3c5.jpg', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJOlImQWx5wxjKdBdQTNJuCrD-yI_F9HQqyGmhurub8xvPfDAPZqX1o15x&s=10', pain: '鐵製噴漆單位板重到搬不動，刮一次烤漆就大面積生鏽且邊緣割手。', keywords: ['IGT黑化單位板', '露營鋁合金桌板', '通用一單位桌板'], route: '測款：賣貨便 + 蝦皮 → 放量：momo mo店+', compliance: '純鋁金屬戶外露營配件，免認證；標題註明通用規格。' },
+        { id: 'CMP-02', cat: 'CMP', catLabel: '露營黑化', name: '高山瓦斯罐／卡式罐「戰術硬殼 EVA 防撞收納包」（1680D）', spec: '防潑水 1680D 牛津布壓模 EVA 硬殼，附可拆魔鬼氈防撞隔板（可裝 4 罐瓦斯＋露營燈）與防鏽雙拉鍊。', rmb: 27, weight: 0.48, landed: 168, price: 590, marginPct: 56, q1688: '户外露营 气罐收纳包 EVA硬壳 防撞 战术', img: 'https://i.ebayimg.com/images/g/GTEAAOSwWzxmBMZE/s-l1200.jpg', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRt8gSClV_0im4FmUgJDKSqmxmS6H7E-qj8jEn7OE9kVZnPhvjF-hF2hVA&s=10', pain: '軟布袋塞進後車廂被冰桶壓扁變形，廉價拉鍊沾露水沒兩次就生鏽卡死。', keywords: ['露營瓦斯罐收納包', '戰術硬殼裝備袋', '黑化露營收納'], route: '測款：蝦皮 → 放量：酷澎 + momo mo店+', compliance: '純空包收納袋（不含瓦斯氣體），100% 免危化與認證。' },
+        { id: 'CMP-03', cat: 'CMP', catLabel: '露營黑化', name: 'TA1 純鈦雙層中空防燙露營折疊柄馬克杯（450ml 附網袋）', spec: '99.8% TA1 純鈦雙層中空防燙結構、圓潤捲邊杯口、折疊手把附網袋，超輕無金屬鐵味。', rmb: 52, weight: 0.18, landed: 275, price: 1050, marginPct: 58, q1688: '双层纯钛马克杯 折叠手柄 户外露营 450ml', img: 'https://www.keith-ti.com/cdn/shop/files/IMG_2190_84e0fd2b-c85a-4097-a1b0-c7fc7062bb96.jpg?v=1757408195', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzqmRatb_09m4SggEKgFK4TV6lI0j7d6lxgQjyTer4AIN4dPvq5t4R4-I&s=10', pain: '單層鈦杯裝熱咖啡立刻燙嘴燙手；不鏽鋼杯太重且喝手沖有一股鐵鏽味。', keywords: ['純鈦雙層露營杯', '輕量化登山鈦杯', '折疊手把馬克杯'], route: '測款：蝦皮 + 賣貨便 → 放量：momo mo店+', compliance: '食品接觸容器正式報關須依規標示材質耐熱，建議向具檢驗大廠採購。' },
+        { id: 'CMP-04', cat: 'CMP', catLabel: '露營黑化', name: '露營桌夾／插地兩用 CNC 鋁合金戰術雙鉤折疊燈架', spec: '加厚管壁 7075 鋁合金螺紋鎖緊、金屬加壓桌夾（支援至 4.5cm 桌厚）＋地插兩用，附收納袋。', rmb: 32, weight: 0.42, landed: 190, price: 690, marginPct: 57, q1688: '户外露营灯架 铝合金 折叠 桌面夹 地插两用', img: 'https://i.ebayimg.com/images/g/HSYAAeSwzuVoCITb/s-l1200.jpg', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSl0FdG5Ivl-gmRV6dHM-hOMRpQwDz1eZ6l6J1-2Gl1_5-bXLFjpGqP-6I&s=10', pain: '廉價細鋁管掛稍重露營燈就點頭彎斜，塑膠桌夾鎖太緊直接在營地崩裂。', keywords: ['露營桌面燈架', '黑化戰術燈桿', '鋁合金折疊燈架'], route: '測款：賣貨便 + 蝦皮 → 放量：momo mo店+', compliance: '純鋁合金支架（不含燈具），100% 免 BSMI。' },
+
+        { id: 'COL-01', cat: 'COL', catLabel: '收藏/卡牌', name: '4mm 加厚高透「磁吸門」盲盒/公仔三層階梯防塵展示盒', spec: '4mm 加厚高透 PET/壓克力、單手磁吸門、可拆三層階梯與頂部防滑疊加卡槽，多箱堆疊穩固。', rmb: 36, weight: 1.25, landed: 250, price: 850, marginPct: 55, q1688: '亚克力盲盒展示盒 磁吸门 三层阶梯 加厚可叠加', img: 'https://i5.walmartimages.com/seo/Gamic-Acrylic-Display-Case-Collectibles-3-Layer-Adjustable-Figure-Display-Case-Magnetic-Door-Clear-Stackable-Display-Box-Figures-Showcase-2-Pack_3f5d6633-f4ae-4031-b696-0e86bc862496.5f97d4bc470f31d9e243cc9b5e16542d.jpeg', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjT5KXh1jx0JfzCw8DvHqphh9G3yuyty5ItCgFS97-BXNDa2nzGKdj6nHQ&s=10', pain: '市面 2mm 薄片卡榫一組裝就脆裂，頂部沒疊加防滑槽地震一搖整疊全倒。', keywords: ['磁吸壓克力公仔展示盒', '泡泡瑪特盲盒櫃', '防塵模型展示箱'], route: '測款：賣貨便 + 蝦皮 → 放量：酷澎 + 蝦皮現貨', compliance: '純收納展示盒（無 LED 燈條版），完全免 BSMI 商檢。' },
+        { id: 'COL-02', cat: 'COL', catLabel: '收藏/卡牌', name: 'PSA/BGS 鑑定卡專用鋁合金密碼手提防潮箱（EVA 精準開槽）', spec: '航空鋁合金包邊外箱＋雙組三位數金屬密碼鎖，CNC 精準高密度 EVA 卡槽容納 45–60 張卡磚。', rmb: 68, weight: 1.50, landed: 420, price: 1480, marginPct: 57, q1688: 'PSA评级卡收纳箱 铝合金 密码箱 EVA卡槽', img: 'https://store.psacard.com/cdn/shop/files/CC4-TSA-3.webp?v=1788286185&width=2400', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQI4wbjUojUuyZxAN7T2T-2taq1ns7go58yHQ77cGhiACGq4vdjwGs4rLCL&s=10', pain: '普通鋁箱附的手撕方格海綿醜又掉屑，高價鑑定卡磚會互相碰撞刮花。', keywords: ['PSA鑑定卡收納箱', 'PTCG卡磚鋁箱', '球星卡防撞箱'], route: '測款：賣貨便 (卡牌社團) + 露天 → 放量：蝦皮現貨', compliance: '純機械鋁箱，客單 $1,480 直接吃蝦皮方案二固定 $60 紅利。' },
+        { id: 'COL-03', cat: 'COL', catLabel: '收藏/卡牌', name: '模型/鋼彈「桌面無塵打磨收納箱」（純機械防塵罩＋手孔，免電）', spec: '防靜電高透斜面壓克力窗、底部抽拉式集塵托盤與柔軟矽膠防塵手孔，30 秒扁平折疊不佔桌。', rmb: 39, weight: 0.95, landed: 255, price: 890, marginPct: 56, q1688: '模型打磨防尘箱 亚克力 折叠 手工防尘罩', img: 'https://rrmodelcraftsman.com/wp-content/uploads/2016/02/sandblastingbooth-1.jpg', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUjAV7THbPx27-pGTIbSFMi9jOcJl8VBgu5DpVsYojngO3s8QsfK4nq7M&s=10', pain: '房間打磨模型粉塵飛滿桌吸進肺部，廉價透明袋視角歪斜反光看不清水口。', keywords: ['模型打磨防塵箱', '鋼彈組裝粉塵盒', '桌面手作防塵罩'], route: '測款：露天 + 賣貨便 → 放量：蝦皮現貨', compliance: '嚴選純機械防塵罩（無風扇無燈條），徹底免除 BSMI 檢驗。' },
+        { id: 'COL-04', cat: 'COL', catLabel: '收藏/卡牌', name: 'PTCG/遊戲王磁吸皮革大容量卡盒（絨布內襯＋骰子雙抽屜）', spec: '耐磨防潑水荔枝紋 PU 皮革＋超細絨布防刮內襯、多點強磁翻蓋，獨立雙牌組隔艙＋骰子抽屜。', rmb: 33, weight: 0.72, landed: 205, price: 720, marginPct: 57, q1688: 'TCG卡牌收纳盒 磁吸 PU皮 绒布 大容量 宝可梦', img: 'https://i5.walmartimages.com/seo/UQN-Trading-Card-Storage-Box-3200-MTG-Deck-Box-Magnetic-PU-Leather-Trading-Card-Deck-Box-Fits-for-TCG-Magic-Game-Sports-Cards-Purple_a5e40107-001d-46de-b36f-939190109e7d.53a7b3729f2176f229deeb79bf8deeaf.jpeg?odnHeight=768&odnWidth=768&odnBg=FFFFFF', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2nvM99CCPV1LHobAD9HiNw9IV7BwHuuOytNDbwWF4mmY1WbilBlvqVlU&s=10', pain: '塑膠卡盒裝進三層厚卡套直接塞爆蓋不緊，去卡店打比賽放包包裡磁扣一震就撒滿地。', keywords: ['PTCG磁吸卡盒', '遊戲王皮革卡箱', '寶可夢卡牌收納'], route: '測款：賣貨便 (卡店社團) + 露天 → 放量：蝦皮現貨', compliance: '純合成皮革收納盒，100% 免認證。' },
+
+        { id: 'B2B-01', cat: 'B2B', catLabel: '市集/B2B', name: '市集攤車「3秒免工具快拆樺木三層階梯展示架」（附帆布袋）', spec: '加厚多層樺木板精磨無毛刺，純榫卯卡槽 3 秒組裝收攤，平整收納進專屬帆布提袋搭捷運也能扛。', rmb: 44, weight: 1.80, landed: 310, price: 1150, marginPct: 57, q1688: '摆摊折叠实木展示架 三层阶梯 免安装 快拆', img: 'https://i.etsystatic.com/28592243/r/il/f4a818/7807203919/il_fullxfull.7807203919_8we6.jpg', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIzO0mlwpYILF5-2zqcq4EazpYsqnA03xQ9BNCibfYiYaC-_QEpRpKWdCD&s=10', pain: '螺絲展示架收攤花半小時滿頭大汗，廉價松木毛刺多且放滿飾品就搖晃。', keywords: ['市集擺攤折疊架', '文創攤位階梯架', '飾品快拆木架'], route: '測款：賣貨便 (市集社團) + 蝦皮 → 放量：獨立官網 + 蝦皮', compliance: '加工合板（非未檢疫原木）免檢疫風險；商號可開統編超加分。' },
+        { id: 'B2B-02', cat: 'B2B', catLabel: '市集/B2B', name: '網拍「莫蘭迪霧面 14 絲防窺破壞袋＋飛機盒」100 入混搭組', spec: '14 絲特厚啞光莫蘭迪色（燕麥奶/霧灰綠/炭黑）防窺破壞袋＋硬挺飛機盒，100 入超低起訂。', rmb: 29, weight: 1.60, landed: 235, price: 750, marginPct: 53, q1688: '莫兰迪哑光快递袋 加厚 14丝 飞机盒 打包耗材', img: 'https://i.etsystatic.com/25351669/r/il/dfbabf/6135366237/il_fullxfull.6135366237_mkmf.jpg', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNdPk9LxnsyrQyp8TXem3amK-D6itpSGa6FSmvZ8W2QnSfJFhoVbvjTKqm&s=10', pain: '白灰破壞袋像垃圾袋拉低品牌質感，工廠客製印刷動輒起訂 5,000 個壓不起。', keywords: ['質感網拍破壞袋', '霧面加厚快遞袋', '小量現貨飛機盒'], route: '測款：蝦皮 + 露天 → 放量：獨立官網回購', compliance: '一般包裝耗材免認證；具極高 B2B 穩定月度回購與統編需求。' },
+        { id: 'B2B-03', cat: 'B2B', catLabel: '市集/B2B', name: '商業攝影「雙面不同紋理」防水微水泥＋木紋硬質背景板（2片組）', spec: '5mm 高密度防水防潮硬板、高解析消光擬真微水泥/胡桃木雙面印刷，附 L 型直角夾一擦即淨。', rmb: 32, weight: 1.40, landed: 240, price: 820, marginPct: 55, q1688: '美食拍照硬质背景板 双面 微水泥 木纹 防水', img: 'https://i.etsystatic.com/19780892/r/il/93e138/2615611072/il_570xN.2615611072_4vsq.jpg', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRN8XBP-3CWxYm35ckxt0LwZe2PnVXwjRHVRmkftygYx97Cz5g34arNRlcs&s=10', pain: '捲筒攝影紙捲曲難壓平，拍飲料或保養品滴到一滴水整張直接報廢。', keywords: ['網拍美食攝影板', '微水泥拍照道具', '防水硬質背景板'], route: '測款：蝦皮 + 賣貨便 → 放量：momo mo店+', compliance: '純攝影道具板材，免認證；2 片套組含夾墊高客單價。' },
+        { id: 'B2B-04', cat: 'B2B', catLabel: '市集/B2B', name: '實木胡桃木底座＋高透加厚磁吸壓克力價目牌立牌（A5 5入組）', spec: '加厚配重加工胡桃木開槽底座＋雙片強磁 3mm 水晶級壓克力，抽換價目紙秒完成、戶外抗風不倒。', rmb: 35, weight: 1.10, landed: 245, price: 880, marginPct: 56, q1688: '实木底座 亚克力台签 磁吸 展示牌 菜单立牌', img: 'https://i.etsystatic.com/11154166/r/il/b51022/2498334297/il_1080xN.2498334297_k8s9.jpg', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRNgsrQjE8Des02ughVfbvqX-qJGw4TVEowRh0uu1844ped0Jl4tHVlbcE&s=10', pain: '文具行薄塑膠 L 型立牌在戶外市集一陣風就吹倒，換價格紙抽插半天還刮花泛黃。', keywords: ['實木壓克力立牌', '市集價格牌', '咖啡廳菜單立牌'], route: '測款：蝦皮 + 賣貨便 → 放量：獨立官網 B2B 回購', compliance: '成品上蠟加工木座＋壓克力板，免檢疫免商檢。' },
+
+        { id: 'PET-01', cat: 'PET', catLabel: '寵物照護', name: '貓咪無繩折疊窗台吸盤吊床（鋼架承重 20kg＋可拆洗透氣網布）', spec: '無拉繩防纏繞加粗金屬烤漆架、4 顆 85mm 加大真空吸盤實測承重 20kg，拉鍊式網布可拆機洗。', rmb: 42, weight: 1.30, landed: 280, price: 980, marginPct: 56, q1688: '猫咪窗台吊床 吸盘 无绳 折叠 钢架 承重', img: 'https://happyandpolly.com/cdn/shop/files/3985598_PT2.jpg?v=1780306366&width=1600', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7eBbeQ_HiDIvj84H0jMBHDuDd6m1clMC9l0hCRbswvJ0Tichy6MZAH1I&s=10', pain: '傳統鋼絲繩吊床會絆住貓咪跳躍、無法拉窗簾，劣質小吸盤曬太陽脫落摔傷肥貓。', keywords: ['無繩貓咪窗台吊床', '折疊吸盤貓窩', '胖貓窗邊吊床'], route: '測款：蝦皮 + 賣貨便 (貓社團) → 放量：momo mo店+ + 酷澎', compliance: '純金屬織布寵物用品，100% 免認證。' },
+        { id: 'PET-02', cat: 'PET', catLabel: '寵物照護', name: '老犬／短腿犬專用「高密度回彈防滑折疊寵物階梯」（可拆洗布套）', spec: '30D 高密度回彈記憶綿一體緩坡設計、表面止滑絨布＋底面矽膠防位移，外罩防水防尿可拆洗。', rmb: 58, weight: 1.90, landed: 405, price: 1280, marginPct: 55, q1688: '宠物楼梯 狗狗台阶 高密度海绵 防滑 可拆洗', img: 'https://www.rampchamp.com.au/cdn/shop/files/i-pet-folding-dog-stairs-for-beds-sofas-cars-beige-fdr-d-433-bg.png?v=1765776359&width=1214', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRK6chkyMJkFr9t6TR6kVolKJoYh_XDaIEfOOT_Il1R0S-_2RBF0sUwkLQ&s=10', pain: '廉價海綿台階狗一踩就陷下去嚇到不敢走，外布滑溜且沾到尿漬不能拆洗整組發臭。', keywords: ['寵物緩坡樓梯', '狗狗沙發階梯', '老犬防滑斜坡'], route: '測款：蝦皮 → 放量：momo mo店+ + 酷澎', compliance: '純寵物軟墊家具，免認證；文案避用醫療治療脊椎宣稱。' },
+        { id: 'PET-03', cat: 'PET', catLabel: '寵物照護', name: '15° 護頸實木增高架＋寬口淺碟陶瓷貓狗雙碗組（防黑下巴）', spec: '高溫燒製亮釉寬口淺陶瓷雙碗（不壓鬍鬚、好洗不卡油）搭防潑水塗裝加工木架，15° 傾角減壓。', rmb: 36, weight: 1.45, landed: 270, price: 890, marginPct: 55, q1688: '护颈宠物碗 实木架 倾斜15度 宽口陶瓷猫碗', img: 'https://i.ebayimg.com/images/g/MfMAAeSwinZq9x21/s-l1200.jpg', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThQ_pT1nPIzlYCbJZvHIjGNNm_OI0RAmzKbUU_PFg2NRv4UhkKFFy-otw&s=10', pain: '塑膠碗容易藏油導致貓咪粉刺黑下巴，深窄碗壓迫鬍鬚讓貓只吃中間不肯吃完。', keywords: ['15度斜口貓碗', '架高陶瓷寵物碗', '防黑下巴貓碗架'], route: '測款：蝦皮 + 賣貨便 → 放量：酷澎 + momo mo店+', compliance: '寵物專用食碗（非人用食品邊境抽驗品），留意保麗龍防摔包裝。' },
+
+        { id: 'COF-01', cat: 'COF', catLabel: '手沖咖啡', name: '58mm CNC 陽極鋁合金 10 顆強磁防飛粉義式接粉環', spec: '航太鋁合金精密 CNC 陽極霧黑，外掛無內階設計（不留粉溝），內嵌 10 顆 N52 釹強磁穩吸粉碗。', rmb: 26, weight: 0.16, landed: 135, price: 560, marginPct: 60, q1688: '58mm 磁吸接粉环 铝合金 CNC 强磁 意式咖啡', img: 'https://miicoffee.shop/cdn/shop/files/withgrinds_square.jpg?v=1696465233&width=1445', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTa45xfXhJcoCSCxDN6FWbAa6U-b-BWRxB0DB0QB5EX88platuhvgEKWI2v&s=10', pain: '市面便宜接粉環磁力太弱敲一下就移位，或是內緣凸起造成填壓後粉餅邊緣出現一圈凹溝通道效應。', keywords: ['58mm磁吸接粉環', '義式咖啡布粉環', '半自動咖啡機配件'], route: '測款：賣貨便 (咖啡社團) + 蝦皮 → 放量：蝦皮現貨', compliance: '純鋁合金機械配件，體積超小空運極省，免電氣認證。' },
+        { id: 'COF-02', cat: 'COF', catLabel: '手沖咖啡', name: '極簡 CNC 陽極鋁合金可調高度手沖咖啡濾杯架（通用 V60/蛋糕杯）', spec: '全鋁合金陽極霧黑立柱＋旋鈕無段調高（相容各牌電子秤與分享壺），配重防滑矽膠底座不生鏽。', rmb: 46, weight: 0.65, landed: 275, price: 990, marginPct: 57, q1688: '手冲咖啡架 铝合金 极简 可调节 滤杯支架', img: 'https://i.ebayimg.com/images/g/6CYAAOSwiDNiec8X/s-l1200.jpg', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQRe4ox7Gae8JL8ZtdtbJjEWKBmQnzw0q7-l4CwEmklQDjizdCW1YF6f9E&s=10', pain: '木頭手沖架沖兩週水漬發霉變黑，細鐵線支架放滿注水壺重心不穩會晃動翻倒。', keywords: ['鋁合金手沖咖啡架', '極簡濾杯支架', '手沖咖啡工作站'], route: '測款：賣貨便 + 蝦皮 → 放量：momo mo店+', compliance: '純金屬桌面架（不直接接觸飲品），100% 免認證。' },
+        { id: 'COF-03', cat: 'COF', catLabel: '手沖咖啡', name: '北美黑胡桃木 51/58mm 義式咖啡多功能填壓收納底座（附矽膠防滑）', spec: '北美黑胡桃加工實木 CNC 精雕上木蠟油、可調螺母水平支撐無底手柄，一次收納壓粉錘與布粉器。', rmb: 52, weight: 1.15, landed: 340, price: 1180, marginPct: 56, q1688: '胡桃木 咖啡压粉座 58mm 意式手柄 填压收纳盒', img: 'https://i.etsystatic.com/37983979/r/il/63a17f/7597744968/il_fullxfull.7597744968_nhhj.jpg', thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQEQ6Hz9pRtcuTYneerzCeancwasExa7EBLI3vv2QPmz_CwuyLnpmEvn15&s=10', pain: '橡膠壓粉墊軟趴趴施力不均導致咖啡粉餅歪斜萃取過萃，且佈粉器、粉錘散落桌面雜亂難清。', keywords: ['黑胡桃木壓粉座', '義式手柄收納架', '58mm填壓站'], route: '測款：蝦皮 + 賣貨便 → 放量：momo mo店+', compliance: '成品上蠟加工木器（免原木檢疫）；售價破千享方案二 $60。' }
+      ];
+
+      let activeCat = 'all';
+      let searchTerm = '';
+      let selectedSkuId = 'DSK-01';
+
+      const skuLedgerBody = document.getElementById('sku-ledger-body');
+      const skuSearchInput = document.getElementById('sku-search');
+      const skuSearchClear = document.getElementById('sku-search-clear');
+
+      function build1688Url(q) {
+        return 'https://s.1688.com/selloffer/offer_search.htm?charset=utf8&keywords=' + encodeURIComponent(q);
+      }
+
+      function openLightbox(sku) {
+        if (!sku) return;
+        const u = build1688Url(sku.q1688);
+        document.getElementById('lb-id').textContent = sku.id + ' // ' + sku.catLabel;
+        document.getElementById('lb-title').textContent = sku.name;
+        document.getElementById('lb-kw').textContent = '1688 搜尋詞：' + sku.q1688;
+        document.getElementById('lb-1688').href = u;
+        attachImgFallback(document.getElementById('lb-img'), sku.img, sku.thumb);
+        lightboxModal.classList.add('open');
+      }
+
+      function closeLightbox() { lightboxModal.classList.remove('open'); }
+      document.getElementById('lb-close').addEventListener('click', closeLightbox);
+      lightboxModal.addEventListener('click', function (e) { if (e.target === lightboxModal) closeLightbox(); });
+
+      function renderSkuLedger() {
+        const q = searchTerm.trim().toLowerCase();
+        const list = SKUS.filter(function (s) {
+          if (activeCat !== 'all' && s.cat !== activeCat) return false;
+          if (!q) return true;
+          return (s.id + ' ' + s.name + ' ' + s.catLabel + ' ' + s.keywords.join(' ') + ' ' + s.q1688).toLowerCase().indexOf(q) !== -1;
+        });
+
+        skuLedgerBody.innerHTML = '';
+        if (list.length === 0) {
+          skuLedgerBody.innerHTML = '<div style="padding:48px 20px;text-align:center;color:var(--muted);font-size:17px;">查無符合「<strong class="c-brass">' + searchTerm + '</strong>」的選品，請更換關鍵字或切換全部 30 款。</div>';
+          return;
+        }
+        if (!list.some(function (s) { return s.id === selectedSkuId; })) selectedSkuId = list[0].id;
+
+        list.forEach(function (s) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'sku-row' + (s.id === selectedSkuId ? ' active' : '');
+
+          const img = document.createElement('img');
+          img.className = 'sku-thumb';
+          img.alt = s.id;
+          img.referrerPolicy = 'no-referrer';
+          attachImgFallback(img, s.thumb, s.img);
+
+          const idSpan = document.createElement('span');
+          idSpan.className = 'mono c-brass';
+          idSpan.style.cssText = 'font-size:14px;font-weight:700;';
+          idSpan.textContent = s.id;
+
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'sku-row-name';
+          nameSpan.textContent = s.name;
+
+          const rmbSpan = document.createElement('span');
+          rmbSpan.className = 'mono c-muted';
+          rmbSpan.style.cssText = 'text-align:right;font-size:15.5px;';
+          rmbSpan.textContent = '¥' + s.rmb;
+
+          const priceSpan = document.createElement('span');
+          priceSpan.className = 'mono';
+          priceSpan.style.cssText = 'text-align:right;font-size:16.5px;font-weight:700;';
+          priceSpan.textContent = '$' + s.price.toLocaleString();
+
+          const marginSpan = document.createElement('span');
+          marginSpan.className = 'mono c-sage';
+          marginSpan.style.cssText = 'text-align:right;font-size:16.5px;font-weight:700;';
+          marginSpan.textContent = '~' + s.marginPct + '%';
+
+          btn.appendChild(img);
+          btn.appendChild(idSpan);
+          btn.appendChild(nameSpan);
+          btn.appendChild(rmbSpan);
+          btn.appendChild(priceSpan);
+          btn.appendChild(marginSpan);
+
+          btn.addEventListener('click', function () {
+            selectedSkuId = s.id;
+            renderSkuLedger();
+            renderSkuDossier(s);
+          });
+          skuLedgerBody.appendChild(btn);
+        });
+
+        const cur = list.find(function (s) { return s.id === selectedSkuId; }) || list[0];
+        if (cur) renderSkuDossier(cur);
+      }
+
+      function renderSkuDossier(s) {
+        const estProfit = Math.round(s.price * (s.marginPct / 100));
+        const url1688 = build1688Url(s.q1688);
+
+        document.getElementById('d-id').textContent = s.id + ' // VERIFIED BLUE OCEAN';
+        document.getElementById('d-cat-label').textContent = s.catLabel;
+        document.getElementById('d-name').textContent = s.name;
+        document.getElementById('d-spec').textContent = s.spec;
+
+        const dImg = document.getElementById('d-img');
+        dImg.alt = s.name;
+        attachImgFallback(dImg, s.img, s.thumb);
+
+        const linkEl = document.getElementById('d-1688-link');
+        linkEl.href = url1688;
+        const previewEl = document.getElementById('d-1688-url-preview');
+        previewEl.href = url1688;
+        previewEl.textContent = '1688 URL: ' + url1688;
+
+        document.getElementById('d-rmb').textContent = '¥' + s.rmb;
+        document.getElementById('d-weight').textContent = '重量 ' + s.weight + ' kg';
+        document.getElementById('d-landed').textContent = 'NT$' + s.landed;
+        document.getElementById('d-price').textContent = 'NT$' + s.price.toLocaleString();
+        document.getElementById('d-profit').textContent = '~NT$' + estProfit;
+        document.getElementById('d-margin').textContent = '預估淨利率 ~' + s.marginPct + '%';
+        document.getElementById('d-pain').textContent = s.pain;
+        document.getElementById('d-route').textContent = s.route;
+        document.getElementById('d-compliance').textContent = s.compliance;
+        document.getElementById('d-keywords').innerHTML = s.keywords.map(function (k) {
+          return '<span class="tag" style="font-family:var(--font-sans);font-size:14.5px;padding:4px 11px;color:var(--ink);">' + k + '</span>';
+        }).join('');
+      }
+
+      document.getElementById('d-img-trigger').addEventListener('click', function () {
+        const sku = SKUS.find(function (s) { return s.id === selectedSkuId; });
+        if (sku) openLightbox(sku);
+      });
+      document.getElementById('d-copy-1688').addEventListener('click', function () {
+        const sku = SKUS.find(function (s) { return s.id === selectedSkuId; });
+        if (!sku) return;
+        const ok = copyToClipboard(sku.q1688);
+        showToast(ok ? '已複製 1688 搜尋詞：' + sku.q1688 : '複製失敗，請手動選取');
+      });
+      skuSearchInput.addEventListener('input', function () {
+        searchTerm = skuSearchInput.value;
+        skuSearchClear.style.display = searchTerm ? 'block' : 'none';
+        renderSkuLedger();
+      });
+      skuSearchClear.addEventListener('click', function () {
+        skuSearchInput.value = '';
+        searchTerm = '';
+        skuSearchClear.style.display = 'none';
+        renderSkuLedger();
+      });
+      document.querySelectorAll('#sku-cat-bar .cat-pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeCat = btn.dataset.cat;
+          document.querySelectorAll('#sku-cat-bar .cat-pill').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          renderSkuLedger();
+        });
+      });
+      document.getElementById('btn-send-calc').addEventListener('click', function () {
+        const sku = SKUS.find(function (s) { return s.id === selectedSkuId; });
+        if (sku) {
+          loadSkuIntoCalc(sku);
+          goToSlide(8);
+          showToast('已帶入 [' + sku.id + '] 至第 8 頁毛利與 ROAS 精算引擎');
+        }
+      });
+
+      /* ======================================================================
+         06. SLIDE 08 — LIVE 5-PLATFORM P&L & BREAK-EVEN ROAS CALCULATOR
+         ====================================================================== */
+      const cRmb = document.getElementById('c-rmb');
+      const cFx = document.getElementById('c-fx');
+      const cWeight = document.getElementById('c-weight');
+      const cFreight = document.getElementById('c-freight');
+      const cTax = document.getElementById('c-tax');
+      const cPack = document.getElementById('c-pack');
+      const cPrice = document.getElementById('c-price');
+      const cCatFee = document.getElementById('c-catfee');
+      let prepRate = 0;
+
+      function loadSkuIntoCalc(sku) {
+        cRmb.value = sku.rmb;
+        cWeight.value = sku.weight;
+        cPrice.value = sku.price;
+        document.getElementById('calc-loaded-sku').textContent = 'ACTIVE SKU: ' + sku.id + ' — ' + sku.name.slice(0, 18);
+        document.querySelectorAll('.preset-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.sku === sku.id); });
+        runCalc();
+      }
+
+      document.querySelectorAll('.preset-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const sku = SKUS.find(function (s) { return s.id === btn.dataset.sku; });
+          if (sku) loadSkuIntoCalc(sku);
+        });
+      });
+
+      document.querySelectorAll('#c-prep-switch .prep-opt').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          prepRate = Number(btn.dataset.prep);
+          document.querySelectorAll('#c-prep-switch .prep-opt').forEach(function (b) { b.classList.toggle('active', b === btn); });
+          runCalc();
+        });
+      });
+
+      function runCalc() {
+        const rmb = Math.max(0, Number(cRmb.value) || 0);
+        const fx = Math.max(1, Number(cFx.value) || 4.55);
+        const weight = Math.max(0, Number(cWeight.value) || 0);
+        const freight = Math.max(0, Number(cFreight.value) || 0);
+        const taxPct = Math.max(0, Number(cTax.value) || 0);
+        const pack = Math.max(0, Number(cPack.value) || 0);
+        const price = Math.max(1, Number(cPrice.value) || 1);
+        const catPct = Math.max(0, Number(cCatFee.value) || 6);
+
+        document.getElementById('lbl-weight').textContent = weight.toFixed(2) + ' kg';
+        document.getElementById('lbl-tax').textContent = taxPct + '%';
+        document.getElementById('lbl-catfee').textContent = catPct.toFixed(1) + '%';
+
+        const landedCost = Math.round(rmb * fx * (1 + taxPct / 100) + weight * freight + pack);
+        const plan1 = Math.round(price * 0.06);
+        const bestPlan = plan1 <= 60 ? 1 : 2;
+        const shopeeShip = Math.min(plan1, 60);
+        const shopeeFee = Math.round(shopeeShip + price * (catPct / 100) + price * 0.025 + price * (prepRate / 100) + 2.5);
+
+        const banner = document.getElementById('c-plan-banner');
+        if (bestPlan === 2) {
+          banner.style.borderColor = 'var(--sage)';
+          banner.style.background = 'var(--sage-soft)';
+          banner.innerHTML = '<strong class="c-sage">蝦皮方案自動判定：選「方案二（固定 $60）」最省！</strong> 售價跨過 NT$1,000，比方案一 (6% = $' + plan1 + ') 現省 <strong class="mono c-sage">NT$' + (plan1 - 60) + '</strong>。';
+        } else {
+          banner.style.borderColor = 'var(--brass)';
+          banner.style.background = 'var(--brass-soft)';
+          banner.innerHTML = '<strong class="c-brass">蝦皮方案自動判定：選「方案一（6% = $' + plan1 + '）」較省！</strong> 建議搭配件組套拉過 NT$1,000 鎖死 $60 封頂。';
+        }
+
+        const channels = [
+          { name: '蝦皮購物', sub: '方案' + (bestPlan === 1 ? '一6%' : '二$60') + '＋分類' + catPct + '%＋金流2.5%' + (prepRate > 0 ? '＋預購' + prepRate + '%' : ''), fee: shopeeFee },
+          { name: 'momo mo店+', sub: '商號均費 11.0%（成交9%＋金流2%）＋發票', fee: Math.round(price * 0.11 + 2.5) },
+          { name: '酷澎 Coupang', sub: '免運專案均費 13.5%＋發票', fee: Math.round(price * 0.135 + 2.5) },
+          { name: '露天 / Yahoo', sub: '長尾成交＋金流約 5.0%＋發票', fee: Math.round(price * 0.05 + 2.5) },
+          { name: '7-11 賣貨便', sub: '取貨付款 0% 抽成（僅扣電子發票 $2.5）', fee: 3 }
+        ];
+
+        document.getElementById('pnl-rows').innerHTML = channels.map(function (ch) {
+          const profit = price - landedCost - ch.fee;
+          const margin = (profit / price) * 100;
+          const roas = margin > 0 ? (100 / margin).toFixed(2) + 'x' : '虧損';
+          let color = 'var(--sage)', label = '黃金區';
+          if (margin < 20) { color = 'var(--vermilion)'; label = margin <= 0 ? '虧損淘汰' : '淘汰紅區'; }
+          else if (margin < 35) { color = 'var(--brass)'; label = '警戒區'; }
+          const barW = Math.max(0, Math.min(100, margin));
+          return '<div class="pnl-row">' +
+            '<div><div style="font-size:17.5px;font-weight:700;">' + ch.name + '</div><div style="font-size:12px;color:var(--muted);margin-top:2px;">' + ch.sub + '</div></div>' +
+            '<div class="mono c-muted" style="font-size:16.5px;">NT$' + landedCost.toLocaleString() + '</div>' +
+            '<div class="mono c-vermilion" style="font-size:16.5px;">-NT$' + ch.fee.toLocaleString() + '</div>' +
+            '<div class="mono" style="font-size:19.5px;font-weight:700;color:' + color + ';">' + (profit < 0 ? '-' : '') + 'NT$' + Math.abs(profit).toLocaleString() + '</div>' +
+            '<div class="mono" style="font-size:19.5px;font-weight:700;color:' + color + ';">' + margin.toFixed(1) + '%</div>' +
+            '<div class="mono" style="font-size:16.5px;font-weight:700;">' + roas + '</div>' +
+            '<div><div class="health-bar-bg"><div class="health-bar-fill" style="width:' + barW + '%;background:' + color + ';"></div></div><div class="mono" style="font-size:12px;font-weight:700;color:' + color + ';">' + label + '</div></div>' +
+          '</div>';
+        }).join('');
+      }
+
+      [cRmb, cFx, cWeight, cFreight, cTax, cPack, cPrice, cCatFee].forEach(function (el) {
+        el.addEventListener('input', function () {
+          document.getElementById('calc-loaded-sku').textContent = 'CUSTOM SIMULATION // 手動試算中';
+          document.querySelectorAll('.preset-btn').forEach(function (b) { b.classList.remove('active'); });
+          runCalc();
+        });
+      });
+
+      /* ======================================================================
+         07. SLIDE 10 — COMPLIANCE RADAR & ACCOUNTING CHECKLIST
+         ====================================================================== */
+      const LAWS = {
+        bsmi: { title: '經濟部標檢局 BSMI 商檢認證', fine: '罰鍰 NT$20萬 – 200萬', traps: '14 歲以下兒童玩具、行動電源、特定 USB 供電小風扇／燈具、儲能電池全屬應施檢驗範圍。', safe: '初期全面繞開帶電池、插頭與玩具品類，專打第 4 頁純金屬／壓克力／碳鋼機械結構件。' },
+        ncc: { title: '通傳會 NCC 射頻器材審驗', fine: '罰鍰 NT$10萬 – 50萬', traps: '任何含藍牙、Wi-Fi、2.4GHz 無線接收器（無線滑鼠、藍牙自拍桿、無線門鈴）均須 NCC 字號。', safe: '切勿自拉無證白牌無線周邊！桌搭改切入 CNC 鋁手托、潤軸工具與冷軋鋼理線槽。' },
+        pif: { title: '2026/7 全面生效：化妝品 PIF 新制', fine: '罰鍰 NT$1萬 – 100萬', traps: '2026/7/1 起所有一般化妝品、保養品、牙膏洗沐須登錄 ($800/件) 並建置 16 項安全資料 PIF 檔案。', safe: '單品 PIF 建檔費高昂，不備貨／輕備貨商號應直接將海外美妝列為黑名單。' },
+        med: { title: '醫療器材販賣業執照與療效紅線', fine: '無照起罰 NT$3萬 – 100萬', traps: '隱形醫材含「隱形眼鏡盒、洗鼻器、OK 繃、體溫計、矯正帶」；文案嚴禁治療、消炎、排毒、護眼。', safe: '啟用第 9 頁自研 AI 違禁詞攔截管線，上架前自動濾除醫療宣稱字眼。' },
+        food: { title: '食品邊境報驗與動植物防檢疫', fine: '罰鍰 NT$3萬 – 100萬+', traps: '跨境零食茶葉須食品登錄與邊境查驗；含肉製品、種子、土壤與未檢疫原木重罰百萬。', safe: '木製品選「加工多層樺木夾板／上蠟成品木座」避開原木檢疫風險，迴避進口食品。' },
+        env: { title: '環境部：環境用藥販賣業許可', fine: '罰鍰 NT$6萬 – 30萬', traps: '防蚊液、驅蚊貼、殺蟲劑、除蟻藥、驅蟑凝膠無環境用藥許可執照連刊登廣告都違法。', safe: '居家露營專攻門縫密封條、硬殼裝備包等純物理結構品，不涉化學驅蟲宣稱。' }
+      };
+
+      function selectLaw(key) {
+        const info = LAWS[key];
+        if (!info) return;
+        document.querySelectorAll('#law-selector .law-tab').forEach(function (b) { b.classList.toggle('active', b.dataset.law === key); });
+        document.getElementById('li-title').textContent = info.title;
+        document.getElementById('li-fine').textContent = info.fine;
+        document.getElementById('li-traps').textContent = info.traps;
+        document.getElementById('li-safe').textContent = info.safe;
+      }
+
+      document.querySelectorAll('#law-selector .law-tab').forEach(function (btn) {
+        btn.addEventListener('click', function () { selectLaw(btn.dataset.law); });
+      });
+
+      const acctItems = document.querySelectorAll('#acct-list .acct-item');
+      acctItems.forEach(function (item) {
+        item.addEventListener('click', function () {
+          item.classList.toggle('done');
+          item.querySelector('.acct-box').textContent = item.classList.contains('done') ? '✓' : '';
+          const done = document.querySelectorAll('#acct-list .acct-item.done').length;
+          const pct = Math.round((done / acctItems.length) * 100);
+          document.getElementById('acct-pct').textContent = pct + '%';
+          document.getElementById('acct-bar').style.width = pct + '%';
+          if (done === acctItems.length) showToast('獨立商號 × 會計 5 項合規檢核已全數完成！');
+        });
+      });
+
+      /* ======================================================================
+         08. SAFE INITIALIZATION (EACH WRAPPED IN TRY/CATCH)
+         ====================================================================== */
+      try { buildDrawer(); } catch (e) { console.error(e); }
+      try { renderPlatforms(); } catch (e) { console.error(e); }
+      try { renderSkuLedger(); } catch (e) { console.error(e); }
+      try { selectLaw('bsmi'); } catch (e) { console.error(e); }
+      try { runCalc(); } catch (e) { console.error(e); }
+      try { goToSlide(4); } catch (e) { console.error(e); }
+    })();
+  </script>
+</body>
+</html>
